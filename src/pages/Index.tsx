@@ -166,8 +166,8 @@ const Index = () => {
                 src={cover}
                 alt="Capa do Manual Do Insight à Ação"
                 className="relative w-full max-w-md mx-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform duration-700"
-                width={900}
-                height={1005}
+                width={720}
+                height={804}
                 fetchPriority="high"
                 loading="eager"
               />
