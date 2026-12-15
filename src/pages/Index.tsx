@@ -113,7 +113,7 @@ const Index = () => {
     pixelStarted.current = true;
     const start = () => ensureMetaPixel();
     if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(start, { timeout: 4000 });
+      const id = window.requestIdleCallback(start, { timeout: 8000 });
       return () => window.cancelIdleCallback(id);
     }
     const id = window.setTimeout(start, 1200);
