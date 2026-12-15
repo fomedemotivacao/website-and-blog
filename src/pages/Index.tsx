@@ -140,12 +140,13 @@ const Index = () => {
                 30 dias. 1 exercício por dia. Mesmo sem vontade. Ebook de 105 páginas com o planner de 30 dias incluído, sem teoria solta e sem esperar a motivação chegar.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-10">
-                <CTAButton />
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-6">
+                <CTAButton>Quero começar hoje por R$ 19,97</CTAButton>
                 <a href="#video" className="inline-flex items-center gap-2 text-foreground/80 hover:text-accent transition-colors font-medium">
                   <Play className="h-4 w-4" /> Ver o vídeo <ChevronDown className="h-4 w-4 animate-bounce" />
                 </a>
               </div>
+              <p className="text-sm text-foreground/60 mb-10">Pagamento único. Acesso imediato. Garantia de 7 dias.</p>
 
               <div className="flex flex-wrap items-center gap-6 text-sm text-foreground/60">
                 <div className="flex items-center gap-2"><Zap className="h-4 w-4 text-accent" /> Acesso imediato</div>
@@ -153,11 +154,6 @@ const Index = () => {
                 <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> Garantia de 7 dias</div>
               </div>
 
-              <div className="mt-10 inline-flex items-baseline gap-3 px-6 py-4 rounded-2xl bg-card/60 backdrop-blur border border-border">
-                <span className="text-sm uppercase tracking-widest text-foreground/60">Por</span>
-                <span className="font-serif text-4xl md:text-5xl text-accent">R$ 19,97</span>
-                <span className="text-sm text-foreground/60">pagamento único</span>
-              </div>
             </div>
 
             <div className="relative animate-fade-in lg:justify-self-end">
@@ -530,6 +526,16 @@ const Index = () => {
       </section>
 
       </main>
+
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-background/90 backdrop-blur border-t border-border px-4 py-3 md:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="leading-tight">
+            <span className="font-serif text-xl text-accent">R$ 19,97</span>
+            <span className="block text-xs text-foreground/60">Pagamento único</span>
+          </div>
+          <CTAButton size="default">Quero começar hoje</CTAButton>
+        </div>
+      </div>
 
       <SiteFooter />
     </div>
