@@ -7,7 +7,7 @@ import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { posts } from "@/data/posts";
 
-const SITE_URL = "https://fomedemotivacao.com.br";
+const SITE_URL = "https://www.fomedemotivacao.com.br";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
 
 const formatDate = (iso: string) =>
