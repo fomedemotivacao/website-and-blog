@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:fomedemotivacao.com.br:site:llms",
+      "displayName": "Fome de Motivação llms.txt",
+      "type": "text/plain",
+      "url": "https://www.fomedemotivacao.com.br/llms.txt",
+      "representativeQueries": [
+        "O que é o Manual Do Insight à Ação?",
+        "Como funciona o desafio de 30 dias?"
+      ]
+    }
+  ]
+}
