@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://fomedemotivacao.com.br";
+const SITE_URL = "https://www.fomedemotivacao.com.br";
 const SITE_NAME = "Fome de Motivação";
 const TWITTER_HANDLE = "@fomedemotivacao";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
