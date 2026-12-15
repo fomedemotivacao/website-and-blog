@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, X, Brain, Compass, Target, Zap, Repeat, Sparkles, BookOpen, Map, Rocket, Lock, Clock, ShieldCheck, Flame, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import cover from "@/assets/manual-cover.jpg";
+import cover from "@/assets/manual-cover.webp";
+import coverSmall from "@/assets/manual-cover-small.webp";
 
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
@@ -106,10 +107,17 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 
 const Index = () => {
   const pixelStarted = useRef(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
   useEffect(() => {
     if (pixelStarted.current) return;
     pixelStarted.current = true;
-    ensureMetaPixel();
+    const start = () => ensureMetaPixel();
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(start, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(start, 1200);
+    return () => window.clearTimeout(id);
   }, []);
 
   return (
@@ -158,6 +166,9 @@ const Index = () => {
                 src={cover}
                 alt="Capa do Manual Do Insight à Ação"
                 className="relative w-full max-w-md mx-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform duration-700"
+                width={900}
+                height={1005}
+                fetchPriority="high"
                 loading="eager"
               />
             </div>
@@ -176,14 +187,23 @@ const Index = () => {
             Eu já desisti 100 vezes. O Manual nasceu disso, não de uma frase bonita.
           </p>
           <div className="relative w-full overflow-hidden rounded-3xl border border-border shadow-elegant bg-card" style={{ aspectRatio: "16 / 9" }}>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/kiPx8xJNDO0?rel=0"
-              title="Vídeo de vendas do Manual Do Insight à Ação"
-              className="absolute inset-0 h-full w-full"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            {videoLoaded ? (
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/kiPx8xJNDO0?rel=0&autoplay=1"
+                title="Vídeo de vendas do Manual Do Insight à Ação"
+                className="absolute inset-0 h-full w-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <button type="button" onClick={() => setVideoLoaded(true)} aria-label="Assistir ao vídeo de vendas" className="absolute inset-0 h-full w-full group">
+                <img src="https://i.ytimg.com/vi/kiPx8xJNDO0/hqdefault.jpg" alt="" width={480} height={360} loading="lazy" className="h-full w-full object-cover" />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/35">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-background transition-transform group-hover:scale-105"><Play className="h-9 w-9 fill-current" /></span>
+                </span>
+              </button>
+            )}
           </div>
           <div className="mt-12">
             <CTAButton>Quero começar hoje</CTAButton>
@@ -443,7 +463,7 @@ const Index = () => {
               </div>
 
               <div className="hidden md:block">
-                <img src={cover} alt="Manual Do Insight à Ação" className="w-64 drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)] rotate-3" />
+                <img src={coverSmall} alt="Manual Do Insight à Ação" width={512} height={572} loading="lazy" className="w-64 drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)] rotate-3" />
               </div>
             </div>
           </div>
