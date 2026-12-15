@@ -43,7 +43,7 @@ const SiteFooter = () => (
           <p className="font-serif text-xl text-foreground mb-1">
             Fome de <span className="italic text-accent">Motivação</span>
           </p>
-          <p className="text-xs text-foreground/40 mb-3">
+          <p className="text-xs text-foreground/70 mb-3">
             Produto: Manual do <span className="italic">Insight à Ação</span>
           </p>
           <p className="text-sm text-foreground/60 leading-relaxed max-w-xs">
