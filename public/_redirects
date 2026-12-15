@@ -1,4 +1,1 @@
-# Cloudflare Pages SPA redirects
-# Apenas uma regra catch-all com splat é necessária para SPA
-/blog/:slug  /index.html  200
 /* /index.html 200
