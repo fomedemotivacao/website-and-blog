@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ArrowRight, Check, ChevronDown, X, Brain, Compass, Target, Zap, Repeat, Sparkles, BookOpen, Map, Rocket, Lock, Clock, ShieldCheck, Flame, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -7,9 +8,84 @@ import cover from "@/assets/manual-cover.jpg";
 
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
+const META_PIXEL_ID = "717652076654203";
+const PRODUCT_VALUE = 19.97;
+const PRODUCT_NAME = "Manual Do Insight à Ação";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
+    __metaPixelHomeLoaded?: boolean;
+  }
+}
+
+const buildCheckoutUrl = () => {
+  if (typeof window === "undefined") return CHECKOUT_URL;
+  try {
+    const current = new URLSearchParams(window.location.search);
+    const checkout = new URL(CHECKOUT_URL);
+    current.forEach((value, key) => {
+      if (key.toLowerCase().startsWith("utm_")) checkout.searchParams.set(key, value);
+    });
+    return checkout.toString();
+  } catch {
+    return CHECKOUT_URL;
+  }
+};
+
+const ensureMetaPixel = () => {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (window.__metaPixelHomeLoaded) return;
+  window.__metaPixelHomeLoaded = true;
+
+  if (!window.fbq) {
+    const fbq = function (...args: unknown[]) {
+      const self = fbq as unknown as {
+        callMethod?: (...a: unknown[]) => void;
+        queue: unknown[];
+      };
+      if (self.callMethod) self.callMethod(...args);
+      else self.queue.push(args);
+    } as unknown as Window["fbq"] & { queue: unknown[]; loaded: boolean; version: string; push: unknown };
+    fbq.queue = [];
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.push = fbq;
+    window.fbq = fbq;
+    window._fbq = fbq;
+  }
+
+  if (!document.getElementById("meta-pixel-script")) {
+    const script = document.createElement("script");
+    script.id = "meta-pixel-script";
+    script.async = true;
+    script.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(script);
+  }
+
+  window.fbq?.("init", META_PIXEL_ID);
+  window.fbq?.("track", "PageView");
+  window.fbq?.("track", "ViewContent", {
+    content_name: PRODUCT_NAME,
+    content_type: "product",
+    value: PRODUCT_VALUE,
+    currency: "BRL",
+  });
+};
+
+const trackInitiateCheckout = () => {
+  ensureMetaPixel();
+  window.fbq?.("track", "InitiateCheckout", {
+    content_name: PRODUCT_NAME,
+    content_type: "product",
+    value: PRODUCT_VALUE,
+    currency: "BRL",
+  });
+};
 
 const CTAButton = ({ children = "Quero começar hoje", className = "", size = "lg" as "lg" | "default" }) => (
-  <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-block">
+  <a href={buildCheckoutUrl()} onClick={trackInitiateCheckout} target="_blank" rel="noopener noreferrer" className="inline-block">
     <Button
       size={size}
       className={`bg-gradient-cta hover:opacity-95 text-primary-foreground font-bold tracking-wide shadow-cta hover:shadow-elegant transition-all duration-300 hover:-translate-y-0.5 rounded-full px-8 py-7 text-base md:text-lg ${className}`}
@@ -29,6 +105,13 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Index = () => {
+  const pixelStarted = useRef(false);
+  useEffect(() => {
+    if (pixelStarted.current) return;
+    pixelStarted.current = true;
+    ensureMetaPixel();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader />
@@ -413,6 +496,16 @@ const Index = () => {
           </p>
           <CTAButton>Quero começar hoje</CTAButton>
           <p className="mt-6 text-sm text-foreground/60">R$ 19,97 • Pagamento único • Garantia de 7 dias</p>
+        </div>
+      </section>
+
+      {/* ============ PRIVACIDADE ============ */}
+      <section id="privacidade" className="py-10 bg-background border-t border-border">
+        <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center">
+          <h2 className="font-serif text-2xl mb-3">Privacidade</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Esta página usa o pixel da Meta para medir anúncios e entender quais campanhas levam pessoas ao Manual. Os dados de compra são tratados pela Kiwify no checkout.
+          </p>
         </div>
       </section>
 
