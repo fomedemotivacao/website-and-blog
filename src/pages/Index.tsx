@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronDown, X, Brain, Compass, Target, Zap, Repeat, Sparkles, BookOpen, Map, Rocket, Lock, Clock, ShieldCheck, Star, Quote, Flame } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, X, Brain, Compass, Target, Zap, Repeat, Sparkles, BookOpen, Map, Rocket, Lock, Clock, ShieldCheck, Flame, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SiteHeader from "@/components/SiteHeader";
@@ -8,7 +8,7 @@ import cover from "@/assets/manual-cover.jpg";
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
 
-const CTAButton = ({ children = "Quero destravar minha vida agora", className = "", size = "lg" as "lg" | "default" }) => (
+const CTAButton = ({ children = "Quero começar hoje", className = "", size = "lg" as "lg" | "default" }) => (
   <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-block">
     <Button
       size={size}
@@ -41,31 +41,31 @@ const Index = () => {
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="animate-fade-up">
-              <SectionLabel>Edição Premium • Manual do Insight à Ação</SectionLabel>
+              <SectionLabel>Manual Do Insight à Ação</SectionLabel>
               <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance mb-6">
-                Pense com clareza. Decida com precisão. <span className="italic text-accent">Aja com propósito.</span>
+                Amanhã eu começo. <span className="italic text-accent">Você já disse isso quantas vezes?</span>
               </h1>
               <p className="text-lg md:text-xl text-foreground/75 mb-8 leading-relaxed max-w-xl">
-                O manual definitivo para sair da paralisia, dominar seus próximos movimentos e transformar insights em resultados reais. Sem enrolação, sem teoria solta.
+                30 dias. 1 exercício por dia. Mesmo sem vontade. Ebook de 105 páginas com o planner de 30 dias incluído, sem teoria solta e sem esperar a motivação chegar.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-10">
                 <CTAButton />
-                <a href="#dor" className="inline-flex items-center gap-2 text-foreground/80 hover:text-accent transition-colors font-medium">
-                  Ver como funciona <ChevronDown className="h-4 w-4 animate-bounce" />
+                <a href="#video" className="inline-flex items-center gap-2 text-foreground/80 hover:text-accent transition-colors font-medium">
+                  <Play className="h-4 w-4" /> Ver o vídeo <ChevronDown className="h-4 w-4 animate-bounce" />
                 </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-6 text-sm text-foreground/60">
                 <div className="flex items-center gap-2"><Zap className="h-4 w-4 text-accent" /> Acesso imediato</div>
-                <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-accent" /> Compra 100% segura</div>
-                <div className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Aplicação em dias</div>
+                <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-accent" /> Pagamento seguro via Kiwify</div>
+                <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> Garantia de 7 dias</div>
               </div>
 
               <div className="mt-10 inline-flex items-baseline gap-3 px-6 py-4 rounded-2xl bg-card/60 backdrop-blur border border-border">
-                <span className="text-sm uppercase tracking-widest text-foreground/60">Por apenas</span>
+                <span className="text-sm uppercase tracking-widest text-foreground/60">Por</span>
                 <span className="font-serif text-4xl md:text-5xl text-accent">R$ 19,97</span>
-                <span className="text-sm text-foreground/60">à vista</span>
+                <span className="text-sm text-foreground/60">pagamento único</span>
               </div>
             </div>
 
@@ -73,7 +73,7 @@ const Index = () => {
               <div className="absolute -inset-16 bg-gradient-to-tr from-gold/30 via-accent/20 to-transparent blur-3xl rounded-full" />
               <img
                 src={cover}
-                alt="Capa premium do Manual do Insight à Ação"
+                alt="Capa do Manual Do Insight à Ação"
                 className="relative w-full max-w-md mx-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform duration-700"
                 loading="eager"
               />
@@ -82,23 +82,49 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ============ REFLEXÃO EMOCIONAL (DOR) ============ */}
-      <section id="dor" className="py-24 md:py-32 bg-background">
+      {/* ============ VÍDEO DE VENDAS ============ */}
+      <section id="video" className="py-24 md:py-32 bg-background">
+        <div className="max-w-5xl mx-auto px-6 lg:px-12 text-center">
+          <SectionLabel>Antes de decidir</SectionLabel>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-6">
+            Veja o que é o Manual, <span className="italic text-accent">sem enrolação.</span>
+          </h2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12">
+            Eu já desisti 100 vezes. O Manual nasceu disso, não de uma frase bonita.
+          </p>
+          <div className="relative w-full overflow-hidden rounded-3xl border border-border shadow-elegant bg-card" style={{ aspectRatio: "16 / 9" }}>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/kiPx8xJNDO0?rel=0"
+              title="Vídeo de vendas do Manual Do Insight à Ação"
+              className="absolute inset-0 h-full w-full"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <div className="mt-12">
+            <CTAButton>Quero começar hoje</CTAButton>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ CENA REAL ============ */}
+      <section id="dor" className="py-24 md:py-32 bg-gradient-cream">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-          <SectionLabel>Talvez você se reconheça aqui</SectionLabel>
+          <SectionLabel>Eu sei como é</SectionLabel>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-8">
-            Você sente que a vida está passando.
-            <span className="block text-accent italic">E você ainda não começou.</span>
+            Você promete de noite.
+            <span className="block text-accent italic">Acorda e pega o celular.</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
-            Você acorda com vontade de mudar. Tem ideias, sonhos e reflexões que poderiam virar algo grande. Mas o dia passa, a semana passa, o mês passa. E nada se move. Por dentro, cresce a sensação de que o tempo está escapando.
+            Você promete que amanhã vai ser diferente. Acorda, rola o feed e, quando vê, o dia passou. Não é falta de vontade. É falta de um primeiro passo pequeno o bastante para dar hoje.
           </p>
           <div className="grid md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
             {[
-              "Você se sente perdido sem saber qual o próximo passo.",
-              "Tem mil ideias na cabeça e nenhuma sai do papel.",
-              "Procrastina o que mais importa para você.",
-              "Trava na hora de tomar decisões simples.",
+              "Você vive cheio de ideias e não mantém nada por mais de alguns dias.",
+              "Você já começou animado e desistiu na primeira semana.",
+              "Você acorda sem vontade e espera a motivação chegar para começar.",
+              "Você sabe o que precisa fazer, mas não faz.",
             ].map((t) => (
               <div key={t} className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
                 <X className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
@@ -107,32 +133,32 @@ const Index = () => {
             ))}
           </div>
           <p className="mt-12 text-xl md:text-2xl font-serif italic text-accent text-balance">
-            O problema nunca foi você. Foi nunca terem te mostrado um caminho prático para sair daí.
+            Você não precisa de motivação. Precisa de um dia 1.
           </p>
         </div>
       </section>
 
-      {/* ============ APRESENTAÇÃO DA OPORTUNIDADE ============ */}
-      <section className="py-24 md:py-32 bg-gradient-cream relative overflow-hidden">
+      {/* ============ COMO FUNCIONA ============ */}
+      <section className="py-24 md:py-32 bg-background relative overflow-hidden">
         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-terracotta/15 blur-[100px] rounded-full" />
         <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <SectionLabel>Existe uma virada de chave</SectionLabel>
+            <SectionLabel>Como funciona</SectionLabel>
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance max-w-3xl mx-auto">
-              Você não precisa de mais motivação.
-              <span className="block text-accent mt-2">Precisa de um <em>método</em> simples para começar.</span>
+              30 dias. 1 exercício por dia.
+              <span className="block text-accent mt-2">Mesmo sem vontade.</span>
             </h2>
             <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-balance">
-              O Manual do Insight à Ação é o caminho prático que pega o que está dentro da sua cabeça e transforma em movimento real, dia após dia.
+              Dia 1: faz uma coisa só, bem feita. Cada dia tem uma ação pequena e concreta, que cabe na sua rotina mesmo nos dias sem ânimo. Nada de teoria para ler e esquecer.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Brain, t: "Mente em ordem", d: "Tira o peso da cabeça e organiza o que importa de verdade." },
-              { icon: Compass, t: "Direção clara", d: "Você descobre qual é o próximo passo, hoje, agora." },
-              { icon: Map, t: "Plano simples", d: "Sai do excesso de teoria e vai direto para a aplicação." },
-              { icon: Flame, t: "Ação constante", d: "Cria momentum mesmo nos dias difíceis. Você não para mais." },
+              { icon: Brain, t: "Disciplina, não motivação", d: "A diferença entre motivação e disciplina, para sair do efeito sanfona." },
+              { icon: Compass, t: "Hábitos com direção", d: "Como alinhar seus hábitos ao que realmente importa para você." },
+              { icon: Map, t: "Rotina que sustenta", d: "Como montar uma rotina simples, que dá para manter na vida real." },
+              { icon: Flame, t: "Continuar sem ânimo", d: "Como seguir quando bate desânimo, preguiça ou frustração." },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="bg-card rounded-2xl p-7 shadow-soft border border-border hover:shadow-elegant transition-all duration-500 hover:-translate-y-1">
                 <div className="w-12 h-12 rounded-xl bg-primary/15 flex items-center justify-center mb-5">
@@ -146,24 +172,24 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ============ BENEFÍCIOS ============ */}
-      <section id="beneficios" className="py-24 md:py-32 bg-background">
+      {/* ============ O QUE MUDA EM 30 DIAS ============ */}
+      <section id="beneficios" className="py-24 md:py-32 bg-gradient-cream">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <SectionLabel>O que muda em você</SectionLabel>
+            <SectionLabel>O que muda em 30 dias</SectionLabel>
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight">
-              De mente cheia e dia perdido para <span className="italic text-accent">clareza, foco e movimento.</span>
+              Não é virar outra pessoa. É <span className="italic text-accent">parar de recomeçar do zero.</span>
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Sparkles, t: "Clareza mental", d: "Saiba, sem ruído, o que importa de verdade hoje." },
-              { icon: Compass, t: "Direção", d: "Pare de viver no improviso. Tenha um norte concreto." },
-              { icon: Target, t: "Mais foco", d: "Faça menos coisas, melhor. Termine o que começa." },
-              { icon: Zap, t: "Menos procrastinação", d: "Quebre o ciclo de adiar o que é importante para você." },
-              { icon: Repeat, t: "Sensação de progresso diário", d: "Sinta, todo dia, que você avançou em algo real." },
-              { icon: Rocket, t: "Insight em resultado", d: "Transforme aprendizado em ação aplicada na vida real." },
+              { icon: Sparkles, t: "Clareza de hoje", d: "Clareza do que fazer hoje, não de tudo de uma vez." },
+              { icon: Compass, t: "Rotina nos dias ruins", d: "Uma rotina que continua mesmo quando o dia não ajuda." },
+              { icon: Target, t: "Uma coisa bem feita", d: "Você troca a lista gigante por um exercício que cabe no dia." },
+              { icon: Zap, t: "Queda vira aprendizado", d: "A queda vira aprendizado, não motivo para parar." },
+              { icon: Repeat, t: "Sequência viva", d: "30 dias depois, uma sequência viva, não mais uma promessa." },
+              { icon: Rocket, t: "Foco que volta rápido", d: "Como transformar uma queda em retomada, sem esperar segunda-feira." },
             ].map(({ icon: Icon, t, d }) => (
               <div key={t} className="group p-7 rounded-2xl border border-border hover:border-accent/50 bg-card hover:bg-card/80 transition-all duration-500">
                 <Icon className="h-8 w-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
@@ -174,30 +200,30 @@ const Index = () => {
           </div>
 
           <div className="text-center mt-14">
-            <CTAButton>Começar minha transformação</CTAButton>
+            <CTAButton>Começar meus 30 dias</CTAButton>
           </div>
         </div>
       </section>
 
-      {/* ============ O QUE VOCÊ VAI RECEBER ============ */}
+      {/* ============ POR DENTRO ============ */}
       <section className="py-24 md:py-32 bg-gradient-hero relative overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "linear-gradient(45deg, white 25%, transparent 25%, transparent 75%, white 75%)", backgroundSize: "40px 40px" }} />
         <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <SectionLabel>O que você vai receber</SectionLabel>
+            <SectionLabel>Por dentro do Manual</SectionLabel>
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight">
-              Tudo que você precisa para sair do <em className="text-accent not-italic">pensar</em> e ir para o <em className="text-accent not-italic">fazer</em>.
+              O que você recebe, <span className="italic text-accent">sem letra miúda.</span>
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
             {[
-              { n: "01", t: "Manual digital completo", d: "Conteúdo objetivo, escrito para ser lido em poucas horas e aplicado no mesmo dia." },
-              { n: "02", t: "Estrutura prática de aplicação diária", d: "Um sistema simples que encaixa na sua rotina, mesmo que ela esteja corrida." },
-              { n: "03", t: "Exercícios de ação imediata", d: "Práticas que tiram você do automático e te colocam em movimento agora." },
-              { n: "04", t: "Guia passo a passo de mudança", d: "Um caminho claro, sem teoria desnecessária, do bloqueio até a primeira vitória." },
-              { n: "05", t: "Método para destravar decisões", d: "Pare de girar em volta da escolha. Decida com clareza e siga em frente." },
-              { n: "06", t: "Plano de constância", d: "Mantenha o ritmo quando a motivação cair, sem depender dela." },
+              { n: "01", t: "Ebook de 105 páginas", d: "O Manual Do Insight à Ação completo, em formato digital para ler no celular, tablet ou computador." },
+              { n: "02", t: "30 exercícios, 1 por dia", d: "Uma ação pequena e concreta por dia, feita para caber na rotina e para os dias sem vontade." },
+              { n: "03", t: "Planner de 30 dias incluído", d: "Planner em PDF com páginas diárias de intenção e reflexão, checklist de hábitos e revisão semanal." },
+              { n: "04", t: "Reflexão final dos 30 dias", d: "Um fechamento para enxergar o que mudou e decidir o próximo ciclo com clareza." },
+              { n: "05", t: "Metas, hábitos e propósito", d: "Como organizar metas, hábitos e propósito em um plano claro, sem excesso de teoria." },
+              { n: "06", t: "Retomada depois da queda", d: "Como transformar uma queda em aprendizado e retomar o foco rápido, sem jogar tudo fora." },
             ].map(({ n, t, d }) => (
               <div key={n} className="flex gap-5 p-6 rounded-2xl bg-card/40 border border-border backdrop-blur hover:bg-card/60 transition-colors">
                 <span className="font-serif text-3xl text-accent flex-shrink-0">{n}</span>
@@ -211,35 +237,25 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ============ PROVA SOCIAL ============ */}
+      {/* ============ PLANNER ============ */}
       <section id="depoimentos" className="py-24 md:py-32 bg-background">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <SectionLabel>Quem aplicou, conta</SectionLabel>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight">
-              Histórias reais de quem <span className="italic text-accent">saiu do zero</span> e começou a agir.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+          <SectionLabel>O planner</SectionLabel>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight mb-8">
+            A empolgação passa. <span className="italic text-accent">A sequência precisa ficar.</span>
+          </h2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
+            Junto vai o planner em PDF. Páginas diárias para intenção e reflexão, checklist de hábitos, revisão semanal do progresso e uma reflexão final dos 30 dias. É ele que segura a sequência quando a empolgação passa.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-left">
             {[
-              { n: "Mariana S.", r: "Designer", q: "Finalmente consegui sair do zero e agir. Em uma semana já estava entregando coisas que estavam paradas há meses." },
-              { n: "Lucas T.", r: "Empreendedor", q: "Parecia simples, mas mudou minha forma de pensar. A diferença é que agora eu termino o que começo." },
-              { n: "Renata A.", r: "Estudante", q: "Comecei a tomar decisões sem travar. Era exatamente disso que eu precisava para destravar minha vida." },
-              { n: "Pedro M.", r: "Analista", q: "A clareza que esse manual trouxe não tem preço. Em poucos dias minha rotina inteira mudou." },
-              { n: "Camila R.", r: "Mãe e empreendedora", q: "Eu vivia cheia de ideias e nunca tirava nada do papel. Agora eu sei exatamente o que fazer todo dia." },
-              { n: "Rafael O.", r: "Profissional liberal", q: "Saí da paralisia que me travava há anos. Vale cada centavo, e muito mais." },
-            ].map(({ n, r, q }) => (
-              <div key={n} className="p-7 rounded-2xl bg-card border border-border hover:border-accent/40 transition-colors shadow-soft">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-accent text-accent" />)}
-                </div>
-                <Quote className="h-6 w-6 text-accent/40 mb-3" />
-                <p className="text-foreground/90 leading-relaxed mb-5 italic">"{q}"</p>
-                <div className="border-t border-border pt-4">
-                  <p className="font-semibold text-foreground">{n}</p>
-                  <p className="text-sm text-muted-foreground">{r}</p>
-                </div>
+              "Intenção e reflexão de cada dia",
+              "Checklist de hábitos para marcar o feito",
+              "Revisão semanal do progresso",
+            ].map((t) => (
+              <div key={t} className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
+                <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                <p className="text-foreground/85">{t}</p>
               </div>
             ))}
           </div>
@@ -252,7 +268,7 @@ const Index = () => {
           <div className="text-center mb-16">
             <SectionLabel>Antes e depois</SectionLabel>
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight">
-              A diferença entre <span className="italic text-muted-foreground">recomeçar</span> toda semana e <span className="italic text-accent">avançar</span> todo dia.
+              A diferença entre <span className="italic text-muted-foreground">prometer</span> toda noite e <span className="italic text-accent">cumprir</span> um dia de cada vez.
             </h2>
           </div>
 
@@ -261,11 +277,11 @@ const Index = () => {
               <h3 className="font-serif text-3xl mb-6 text-muted-foreground">Antes</h3>
               <ul className="space-y-4">
                 {[
-                  "Mente confusa, mil abas abertas",
-                  "Culpa por não dar conta",
-                  "Frustração com o próprio ritmo",
-                  "Recomeços toda segunda-feira",
-                  "Sensação de estar correndo no lugar",
+                  "Promessa feita de noite, esquecida de manhã",
+                  "Celular na mão antes de sair da cama",
+                  "Começo animado, desistência na primeira semana",
+                  "Esperando a motivação chegar para agir",
+                  "Mil ideias na cabeça, nenhuma fora do papel",
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3 text-foreground/70">
                     <X className="h-5 w-5 mt-0.5 flex-shrink-0 text-secondary" />
@@ -279,11 +295,11 @@ const Index = () => {
               <h3 className="font-serif text-3xl mb-6">Depois</h3>
               <ul className="space-y-4">
                 {[
-                  "Clareza sobre o próximo passo",
-                  "Firmeza para decidir e executar",
-                  "Ação alinhada com o que importa",
-                  "Leveza no lugar da pressão constante",
-                  "Direção visível, dia após dia",
+                  "Um exercício claro para o dia de hoje",
+                  "Planner marcando o que foi feito",
+                  "Rotina simples, mesmo nos dias ruins",
+                  "Queda tratada como aprendizado, não como fim",
+                  "30 dias de sequência para olhar e continuar",
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <Check className="h-5 w-5 mt-0.5 flex-shrink-0" />
@@ -312,16 +328,16 @@ const Index = () => {
                   <span className="text-xs uppercase tracking-widest text-accent font-semibold">Oferta por tempo limitado</span>
                 </div>
                 <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-4">
-                  Manual do Insight à Ação
+                  Manual Do Insight à Ação
                 </h2>
                 <p className="text-foreground/75 text-lg mb-8 max-w-lg">
-                  O guia prático que tira você da paralisia e te coloca em movimento, com clareza, foco e constância.
+                  Ebook de 105 páginas, 30 dias, 1 exercício por dia, com o planner de 30 dias incluído.
                 </p>
 
                 <ul className="space-y-3 mb-8">
                   {[
                     "Acesso imediato após a compra",
-                    "Aplicação simples e repetível na sua rotina",
+                    "Planner de 30 dias em PDF incluído",
                     "Pagamento único, sem assinatura",
                     "Garantia de 7 dias",
                   ].map((t) => (
@@ -332,22 +348,19 @@ const Index = () => {
                 </ul>
 
                 <div className="flex items-baseline gap-3 mb-8">
-                  <span className="text-foreground/60 text-sm uppercase tracking-widest">De R$ 47 por apenas</span>
-                </div>
-                <div className="flex items-baseline gap-3 mb-8 -mt-6">
                   <span className="font-serif text-6xl md:text-7xl text-accent leading-none">R$ 19,97</span>
-                  <span className="text-foreground/60">à vista</span>
+                  <span className="text-foreground/60">pagamento único</span>
                 </div>
 
-                <CTAButton>Quero meu acesso agora</CTAButton>
+                <CTAButton>Quero começar hoje</CTAButton>
 
                 <p className="mt-5 text-sm text-foreground/60 flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4" /> Pagamento processado com segurança via Kiwify.
+                  <ShieldCheck className="h-4 w-4" /> Pagamento processado com segurança via Kiwify. Garantia de 7 dias: se não for para você, peça o reembolso dentro do prazo.
                 </p>
               </div>
 
               <div className="hidden md:block">
-                <img src={cover} alt="Manual do Insight à Ação" className="w-64 drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)] rotate-3" />
+                <img src={cover} alt="Manual Do Insight à Ação" className="w-64 drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)] rotate-3" />
               </div>
             </div>
           </div>
@@ -366,12 +379,12 @@ const Index = () => {
 
           <Accordion type="single" collapsible className="space-y-3">
             {[
-              { q: "Isso funciona para mim?", a: "Se você tem ideias mas não consegue executar, se sente travado para tomar decisões ou se sente perdido sobre o próximo passo, sim, foi feito exatamente para você. Não importa sua área, sua idade ou o tamanho do seu projeto." },
-              { q: "Preciso ter experiência?", a: "Não. O manual foi escrito para qualquer pessoa, em qualquer ponto da vida. A linguagem é direta, simples e prática. Você lê e aplica no mesmo dia." },
-              { q: "Em quanto tempo vejo resultados?", a: "A maioria das pessoas começa a aplicar e sentir clareza nos primeiros dias. Em poucas semanas, a sensação de movimento e progresso já se torna parte da rotina." },
-              { q: "Vou conseguir aplicar com rotina corrida?", a: "Foi pensado exatamente para isso. A proposta é uma execução simples e repetível, não um sistema que exige horas livres que você não tem." },
-              { q: "Como recebo o material?", a: "Assim que o pagamento é confirmado, o acesso é liberado imediatamente no seu e-mail. É só abrir e começar." },
-              { q: "É um pagamento único?", a: "Sim. Você paga R$ 19,97 uma única vez e tem acesso ao material. Sem mensalidade, sem cobrança recorrente." },
+              { q: "O que eu recebo?", a: "O ebook Manual Do Insight à Ação, com 105 páginas e 30 exercícios, 1 por dia, mais o planner de 30 dias em PDF incluído." },
+              { q: "Como eu recebo?", a: "Por e-mail, logo depois da confirmação do pagamento. É digital, você lê no celular, no tablet ou no computador." },
+              { q: "É um livro físico?", a: "Não. É digital, você lê no celular, no tablet ou no computador." },
+              { q: "Preciso estar motivado para começar?", a: "Não. O método foi feito para os dias sem vontade. O exercício do dia 1 é pequeno de propósito: faz uma coisa só, bem feita." },
+              { q: "Vou conseguir aplicar com rotina corrida?", a: "A proposta é 1 exercício pequeno por dia, não um sistema que exige horas livres que você não tem." },
+              { q: "E se não funcionar para mim?", a: "Você tem 7 dias de garantia. Se não for para você, peça o reembolso dentro do prazo." },
             ].map(({ q, a }, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="bg-card border border-border rounded-xl px-6 shadow-soft">
                 <AccordionTrigger className="font-serif text-lg md:text-xl text-foreground hover:no-underline text-left py-5">
@@ -393,13 +406,13 @@ const Index = () => {
         <div className="relative max-w-3xl mx-auto px-6 lg:px-12 text-center">
           <BookOpen className="h-12 w-12 text-accent mx-auto mb-6" />
           <h2 className="font-serif text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-balance mb-8">
-            Chegou a hora de sair da paralisia e <span className="italic text-accent">começar a agir</span> de verdade.
+            Amanhã de novo, ou <span className="italic text-accent">dia 1 hoje?</span>
           </h2>
           <p className="text-lg md:text-xl text-foreground/80 leading-relaxed text-balance mb-10 max-w-2xl mx-auto">
-            Daqui a um ano, você vai querer ter começado hoje. O Manual do Insight à Ação é a ponte entre saber e fazer. E ela começa no momento em que você decide atravessar.
+            30 dias. 1 exercício por dia. Mesmo sem vontade. O primeiro passo é pequeno de propósito, para você dar hoje.
           </p>
-          <CTAButton>Quero meu acesso agora</CTAButton>
-          <p className="mt-6 text-sm text-foreground/60">Acesso imediato • Pagamento único • Compra segura</p>
+          <CTAButton>Quero começar hoje</CTAButton>
+          <p className="mt-6 text-sm text-foreground/60">R$ 19,97 • Pagamento único • Garantia de 7 dias</p>
         </div>
       </section>
 
@@ -411,4 +424,3 @@ const Index = () => {
 };
 
 export default Index;
-
