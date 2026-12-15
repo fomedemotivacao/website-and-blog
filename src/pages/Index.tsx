@@ -8,7 +8,7 @@ import cover from "@/assets/manual-cover.jpg";
 
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
-const META_PIXEL_ID = "717652076654203";
+const META_PIXEL_IDS = ["717652076654203", "29088969417471964"];
 const PRODUCT_VALUE = 19.97;
 const PRODUCT_NAME = "Manual Do Insight à Ação";
 
@@ -64,7 +64,7 @@ const ensureMetaPixel = () => {
     document.head.appendChild(script);
   }
 
-  window.fbq?.("init", META_PIXEL_ID);
+  META_PIXEL_IDS.forEach((id) => window.fbq?.("init", id));
   window.fbq?.("track", "PageView");
   window.fbq?.("track", "ViewContent", {
     content_name: PRODUCT_NAME,
