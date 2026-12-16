@@ -485,6 +485,29 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ============ PROVA CIENTÍFICA ============ */}
+      <section className="py-24 md:py-32 bg-gradient-cream">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-12">
+            Você não precisa de mais intenção. <span className="italic text-accent">Precisa de um dia feito.</span>
+          </h2>
+          <div className="text-left max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+              Em 47 experimentos, aumentar a intenção das pessoas produziu uma mudança bem menor no comportamento. Querer mudar não é o mesmo que mudar. Por isso o Manual não tenta te deixar mais motivado. Ele coloca um exercício pequeno na sua frente, hoje.
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+              Registrar também importa. Uma meta-análise de 138 estudos, com 19.951 pessoas, achou que acompanhar o próprio progresso aumentou o alcance da meta. É para isso que o Planner de 30 Dias vai junto: você marca o exercício cumprido e enxerga a sequência, em vez de confiar na memória.
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10">
+              E eu não vou te prometer hábito formado em 30 dias. Num estudo com 96 voluntários repetindo um comportamento todos os dias no mesmo contexto, a mediana estimada para a ação ficar quase automática foi de 66 dias, com variação de 18 a 254 dias. Perder uma oportunidade não desfez o processo. Os 30 dias do Manual são o começo: um exercício por dia, registro no planner e retomada no dia seguinte quando falhar.
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Fontes: Webb e Sheeran, 2006. Harkin e outros, 2016. Lally e outros, 2010.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ============ OFERTA ============ */}
       <section id="oferta" className="py-24 md:py-32 bg-background">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
