@@ -137,7 +137,7 @@ const Index = () => {
                 Amanhã eu começo. <span className="italic text-accent">Você já disse isso quantas vezes?</span>
               </h1>
               <p className="text-lg md:text-xl text-foreground/75 mb-8 leading-relaxed max-w-xl">
-                O Manual Do Insight à Ação transforma a promessa da noite em um exercício pequeno por dia, durante 30 dias, feito para funcionar mesmo sem vontade. Ebook de 105 páginas com o planner de 30 dias incluído.
+                O mecanismo se chama Dia 1 Pequeno: um exercício pequeno por dia, durante 30 dias, feito para funcionar mesmo sem vontade. Ebook de 105 páginas com o planner de 30 dias incluído. Não é mais motivação. É cumprir uma promessa pequena hoje.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-6">
@@ -223,6 +223,7 @@ const Index = () => {
               "Esperar motivação falha no primeiro dia sem vontade.",
               "Meta gigante de janeiro quebra na primeira semana.",
               "Vídeo motivacional anima por dez minutos e não muda a manhã seguinte.",
+              "Aplicativo de hábito abandonado na primeira semana, porque ele cobra perfeição.",
               "Passo grande demais depende de uma vontade que não vem.",
             ].map((t) => (
               <div key={t} className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
@@ -234,6 +235,53 @@ const Index = () => {
           <p className="mt-12 text-xl md:text-2xl font-serif italic text-accent text-balance">
             Por que o resto não funcionou com você: o tamanho do passo e a dependência de vontade.
           </p>
+        </div>
+      </section>
+
+      {/* ============ INTENSIFICAÇÃO E GRADUAÇÃO ============ */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12">
+          <div className="text-center mb-14">
+            <SectionLabel>Os próximos 30 dias vão passar</SectionLabel>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-8">
+              Com ou sem você, <span className="italic text-accent">o mês passa.</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
+              Daqui a 30 dias você vai estar 30 dias mais velho de qualquer jeito. A pergunta não é se o tempo passa. É o que fica marcado quando ele passar: outra promessa quebrada ou uma sequência de dias cumpridos que você pode olhar. Não prometo uma vida nova em 30 dias. Prometo uma estrutura para você parar de negociar consigo um dia de cada vez.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4 mb-14 text-left">
+            {[
+              { t: "Em 7 dias", d: "Você já sabe se consegue cumprir um passo pequeno em dia ruim. É o primeiro teste real, sem depender de empolgação." },
+              { t: "Em 15 dias", d: "O planner mostra metade do caminho. Falhar um dia deixa de ser o fim e vira só um dia para retomar." },
+              { t: "Em 30 dias", d: "Você junta 30 registros de cumprimento pequeno. Não é perfeição. É prova, escrita por você, de que a sua palavra voltou a valer." },
+            ].map(({ t, d }) => (
+              <div key={t} className="p-6 rounded-2xl bg-card border border-border">
+                <h3 className="font-serif text-2xl text-accent mb-3">{t}</h3>
+                <p className="text-foreground/80 leading-relaxed">{d}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-8 md:p-10 rounded-3xl bg-gradient-cream border border-border">
+            <h3 className="font-serif text-3xl md:text-4xl mb-8 text-center">Vamos por degraus, sem pular nenhum.</h3>
+            <ol className="space-y-5 max-w-2xl mx-auto">
+              {[
+                "Você já quebrou promessas que fez para si. Isso é fato, não defeito de caráter.",
+                "Na maioria das vezes, o passo era grande demais e dependia de acordar motivado.",
+                "Um passo pequeno, feito mesmo sem vontade, treina exatamente o que faltava: cumprir.",
+                "Cumprir pequeno por 30 dias reconstrói a confiança na própria palavra.",
+                "O Manual organiza esses 30 dias para você não precisar decidir sozinho toda manhã.",
+              ].map((t, i) => (
+                <li key={t} className="flex items-start gap-4">
+                  <span className="font-serif text-2xl text-accent flex-shrink-0">{i + 1}</span>
+                  <p className="text-foreground/85 leading-relaxed pt-1">{t}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 text-center text-muted-foreground">Se um degrau não faz sentido para você, não compre. Se todos fazem, o próximo passo é só o de hoje.</p>
+          </div>
         </div>
       </section>
 
@@ -411,6 +459,32 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ============ PROVA HONESTA ============ */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+          <SectionLabel>Sem prova inventada</SectionLabel>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-8">
+            Não vou te mostrar depoimento <span className="italic text-accent">que eu não tenho.</span>
+          </h2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
+            Você já viu página demais com estrela, número redondo e gente que ninguém conhece. Aqui a prova é outra: o mecanismo está descrito antes do botão, o preço está no botão, a garantia é de 7 dias e o autor admite que já desistiu 100 vezes. Se não servir para você, peça o reembolso dentro do prazo.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-left mb-12">
+            {[
+              { t: "Teste o tamanho do passo", d: "Antes de comprar, faça hoje uma coisa pequena que você vem adiando e marque como feita. Se nem isso couber no seu dia, o problema não é falta de curso. É o tamanho do passo." },
+              { t: "Confira o que existe", d: "Ebook de 105 páginas, planner de 30 dias em PDF, um exercício por dia, acesso imediato após a confirmação do pagamento. Nada além disso é prometido aqui." },
+              { t: "Risco do meu lado", d: "Você tem 7 dias de garantia para abrir, começar e decidir. Quem carrega o risco da promessa sou eu, não você." },
+            ].map(({ t, d }) => (
+              <div key={t} className="p-6 rounded-2xl bg-card border border-border">
+                <h3 className="font-serif text-2xl mb-3 text-foreground">{t}</h3>
+                <p className="text-foreground/80 leading-relaxed">{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xl font-serif italic text-accent text-balance">A pessoa que você quer ser não é a que nunca falha. É a que retoma no dia seguinte.</p>
+        </div>
+      </section>
+
       {/* ============ OFERTA ============ */}
       <section id="oferta" className="py-24 md:py-32 bg-background">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
@@ -430,18 +504,20 @@ const Index = () => {
                   Comece pelo dia 1 de hoje.
                 </h2>
                 <p className="text-foreground/75 text-lg mb-8 max-w-lg">
-                  Manual Do Insight à Ação, ebook de 105 páginas. Planner de 30 dias incluído. Acesso imediato após a confirmação do pagamento. Dividido pelos 30 dias, são cerca de R$ 0,67 por dia.
+                  Tudo o que entra, sem valor inventado ao lado de cada item. O preço é um só, e você sabe exatamente o que recebe. Dividido pelos 30 dias, são cerca de R$ 0,67 por dia. O custo de continuar igual não aparece na fatura, mas aparece em mais um ano da mesma promessa.
                 </p>
 
                 <ul className="space-y-3 mb-8">
                   {[
-                    "Ebook de 105 páginas",
-                    "Planner de 30 dias incluído",
+                    "Manual Do Insight à Ação: ebook de 105 páginas, direto ao ponto",
+                    "Os 30 dias na ordem: um exercício pequeno por dia, sem você montar plano",
+                    "Planner de 30 dias em PDF incluído: o registro das suas 30 provas pequenas",
+                    "Regra de retomada: falhou um dia, retoma no seguinte, sem recomeçar do zero",
                     "Acesso imediato após a confirmação do pagamento",
-                    "Cerca de R$ 0,67 por dia durante os 30 dias",
+                    "Garantia de 7 dias: se não for para você, peça o reembolso dentro do prazo",
                   ].map((t) => (
-                    <li key={t} className="flex items-center gap-3 text-foreground/90">
-                      <Check className="h-5 w-5 text-accent flex-shrink-0" /> {t}
+                    <li key={t} className="flex items-start gap-3 text-foreground/90">
+                      <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" /> {t}
                     </li>
                   ))}
                 </ul>
@@ -480,9 +556,12 @@ const Index = () => {
             {[
               { q: "E se eu falhar um dia?", a: "Você retoma no dia seguinte, sem punição e sem recomeçar do zero. O Manual foi feito para gente real, não para robô." },
               { q: "Preciso de muito tempo por dia?", a: "Não. O exercício do dia é pequeno de propósito. O objetivo é cumprir, não impressionar." },
-              { q: "Já tentei outras coisas e desisti.", a: "Eu também. Por isso o passo é pequeno e não depende de motivação. Você não precisa acreditar em você por 30 dias. Só precisa cumprir o exercício de hoje." },
+              { q: "Já tentei outras coisas e desisti.", a: "Eu também, 100 vezes. Por isso o passo é pequeno e não depende de motivação. Você não precisa acreditar em você por 30 dias. Só precisa cumprir o exercício de hoje." },
+              { q: "Não sou uma pessoa disciplinada.", a: "Nem eu. O Manual foi feito exatamente para quem não acorda disciplinado. Se você já fosse, não precisaria dele." },
+              { q: "Vou começar na segunda-feira.", a: "A segunda é onde a promessa mora há meses. O dia 1 foi desenhado para caber hoje, no meio da semana, do jeito que o dia está." },
+              { q: "É assinatura ou pagamento único?", a: "Pagamento único de R$ 19,97. Cerca de R$ 0,67 por dia durante os 30 dias, sem mensalidade escondida nesta oferta." },
               { q: "Como recebo?", a: "O acesso é liberado após a confirmação do pagamento, pela plataforma de compra." },
-              { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia para pedir reembolso." },
+              { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia para pedir reembolso dentro do prazo, pela plataforma de compra." },
             ].map(({ q, a }, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="bg-card border border-border rounded-xl px-6 shadow-soft">
                 <AccordionTrigger className="font-serif text-lg md:text-xl text-foreground hover:no-underline text-left py-5">
@@ -507,7 +586,7 @@ const Index = () => {
             Amanhã de novo, ou <span className="italic text-accent">dia 1 hoje?</span>
           </h2>
           <p className="text-lg md:text-xl text-foreground/80 leading-relaxed text-balance mb-10 max-w-2xl mx-auto">
-            P.S.: Você não precisa de motivação para o exercício de hoje. Ele foi desenhado para o dia sem vontade. R$ 19,97, pagamento único, garantia de 7 dias.
+            Os próximos 30 dias vão passar de qualquer jeito. P.S.: você não precisa de motivação para o exercício de hoje. Ele foi desenhado para o dia sem vontade. R$ 19,97, pagamento único, garantia de 7 dias.
           </p>
           <CTAButton>Quero começar hoje por R$ 19,97</CTAButton>
           <p className="mt-6 text-sm text-foreground/60">R$ 19,97 • Pagamento único • Garantia de 7 dias</p>
