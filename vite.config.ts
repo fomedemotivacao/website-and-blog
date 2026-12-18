@@ -15,7 +15,7 @@ const lcpPlugin = (): Plugin => ({
       const cover = files.find((f) => /^assets\/manual-cover-(?!small-)[^/]+\.webp$/.test(f));
       const coverSmall = files.find((f) => /^assets\/manual-cover-small-[^/]+\.webp$/.test(f));
       let out = html;
-      const cssFile = files.find((f) => /^assets\/index-[^/]+\.css$/.test(f));
+      const cssFile = files.find((f) => /^assets\/[^/]+\.css$/.test(f));
       const cssAsset = cssFile ? (bundle[cssFile] as { source?: unknown }) : undefined;
       if (cssFile && typeof cssAsset?.source === "string") {
         out = out.replace(/<link[^>]*rel="stylesheet"[^>]*>/, () => `<style>${cssAsset.source as string}</style>`);
