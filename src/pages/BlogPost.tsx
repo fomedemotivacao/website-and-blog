@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { getPost, posts } from "@/data/posts";
+import { postStrengthening } from "@/data/postStrengthening";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
@@ -26,6 +27,8 @@ const BlogPost = () => {
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);
+  const strengthening = (postStrengthening as Record<string, { opening: readonly string[]; closing: readonly string[] } | undefined>)[post.slug];
+  const blocks = strengthening ? [...strengthening.opening, ...post.content, ...strengthening.closing] : post.content;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -192,7 +195,7 @@ const BlogPost = () => {
           </div>
 
           <div className="max-w-3xl mx-auto px-6 lg:px-12 space-y-6">
-            {post.content.map((block, i) =>
+            {blocks.map((block, i) =>
               block.startsWith("## ") ? (
                 <h2 key={i} className="font-serif text-2xl md:text-3xl text-accent pt-6">{block.replace("## ", "")}</h2>
               ) : (
@@ -201,6 +204,7 @@ const BlogPost = () => {
             )}
           </div>
 
+          {strengthening && (<div className="max-w-3xl mx-auto px-6 lg:px-12 mt-8"><p className="text-base leading-7"><a className="underline underline-offset-4" href="https://www.fomedemotivacao.com.br">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p></div>)}
           <aside className="max-w-3xl mx-auto px-6 lg:px-12 mt-16" aria-label="Oferta do manual">
             <div className="rounded-2xl border border-accent/30 bg-card p-8 text-center shadow-elegant">
               <h2 className="font-serif text-2xl md:text-3xl mb-3">Quer aplicar isso com um método completo?</h2>
