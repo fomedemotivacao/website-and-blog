@@ -6,6 +6,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import cover from "@/assets/manual-cover.webp";
 import coverSmall from "@/assets/manual-cover-small.webp";
+import previaSumario from "@/assets/previa-sumario.webp";
+import previaPagina41 from "@/assets/previa-pagina-41.webp";
+import previaPlannerDia1 from "@/assets/previa-planner-dia1.webp";
 
 
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
@@ -504,6 +507,59 @@ const Index = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Fontes: Webb e Sheeran, 2006. Harkin e outros, 2016. Lally e outros, 2010.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ PRÉVIA POR DENTRO ============ */}
+      <section className="pt-24 md:pt-32 bg-background">
+        <div className="max-w-5xl mx-auto px-6 lg:px-12">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-center max-w-3xl mx-auto">
+            Você não compra uma promessa. Você abre e faz o Dia 1.
+          </h2>
+          <div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 mt-14">
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaSumario}
+                alt="Sumário do Manual Do Insight à Ação"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                O sumário: 10 capítulos, do insight ao protocolo do recomeço.
+              </figcaption>
+            </figure>
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaPagina41}
+                alt="Página 41 do Manual: Quando a vontade não aparece"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                Página 41: quando a vontade não aparece, o plano continua.
+              </figcaption>
+            </figure>
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaPlannerDia1}
+                alt="Página Dia 01 do Planner 30 Dias"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                Planner Dia 01: prioridades, micro-passo e hábitos da noite.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
