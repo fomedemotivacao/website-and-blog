@@ -4,6 +4,10 @@ const src=fs.readFileSync(path.join(root,'src/data/posts.ts'),'utf8');
 const js=transformSync(src,{loader:'ts',format:'esm'}).code;
 fs.writeFileSync('/tmp/posts.mjs',js);
 const {posts}=await import('/tmp/posts.mjs');
+const ssrc=fs.readFileSync(path.join(root,'src/data/postStrengthening.ts'),'utf8');
+const sjs=transformSync(ssrc,{loader:'ts',format:'esm'}).code;
+fs.writeFileSync('/tmp/postStrengthening.mjs',sjs);
+const {postStrengthening}=await import('/tmp/postStrengthening.mjs');
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const template=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 function page({title,desc,url,image,body,jsonld}){
@@ -14,7 +18,8 @@ function page({title,desc,url,image,body,jsonld}){
 }
 for(const p of posts){
  const url=`${site}/blog/${p.slug}`;
- const body=`<main><article><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${p.content.map(c=>c.startsWith('## ')?`<h2>${esc(c.slice(3))}</h2>`:`<p>${esc(c)}</p>`).join('')}</article></main>`;
+ const extra=postStrengthening[p.slug];const blocks=extra?[...extra.opening,...p.content,...extra.closing]:p.content;const signature=extra?'<p><a href="https://www.fomedemotivacao.com.br">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p>':'';
+const body=`<main><article><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${blocks.map(c=>c.startsWith('## ')?`<h2>${esc(c.slice(3))}</h2>`:`<p>${esc(c)}</p>`).join('')}${signature}</article></main>`;
  const html=page({title:`${p.title} | Fome de Motivação`,desc:p.description,url,image:p.image,body,jsonld:{'@context':'https://schema.org','@type':'Article',headline:p.title,description:p.description,datePublished:p.date,dateModified:p.modifiedDate||p.date,author:{'@type':'Person',name:'Lisomar Barbosa'},publisher:{'@type':'Organization',name:'Fome de Motivação'},mainEntityOfPage:url,image:p.image}});
  const dir=path.join(dist,'blog',p.slug); fs.mkdirSync(dir,{recursive:true}); fs.writeFileSync(path.join(dir,'index.html'),html);
 }
