@@ -135,7 +135,7 @@ const Index = () => {
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="animate-fade-up">
-              <SectionLabel>Para quem sente tudo e mesmo assim trava</SectionLabel>
+              <p className="font-serif italic text-accent text-xl md:text-2xl mb-4">A cena acaba. O dia seguinte fica.</p><SectionLabel>Para quem sente tudo e mesmo assim trava</SectionLabel>
               <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-balance mb-6">
                 Você chorou na cena. Prometeu mudar. <span className="italic text-accent">E hoje travou de novo.</span>
               </h1>
@@ -149,7 +149,7 @@ const Index = () => {
                   <Play className="h-4 w-4" /> Ver o vídeo <ChevronDown className="h-4 w-4 animate-bounce" />
                 </a>
               </div>
-              <p className="text-sm text-foreground/60 mb-10">Acesso imediato. Garantia de 7 dias. O ebook de 105 páginas e o Planner de 30 Dias vão juntos, como veículo. A solução é o dia feito.</p>
+              <p className="text-sm text-foreground/60 mb-10">R$ 19,97, pagamento único, acesso imediato, 7 dias de garantia. O ebook de 105 páginas e o Planner de 30 Dias vão juntos, como veículo. A solução é o dia feito.</p>
 
               <div className="flex flex-wrap items-center gap-6 text-sm text-foreground/60">
                 <div className="flex items-center gap-2"><Zap className="h-4 w-4 text-accent" /> Acesso imediato</div>
@@ -517,7 +517,7 @@ const Index = () => {
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-center max-w-3xl mx-auto">
             Olha como ele é por dentro, nas páginas reais.
           </h2>
-          <div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 mt-14">
+          <p className="mt-6 text-center font-serif italic text-accent text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">Não acredite em mim. Olhe o Dia 1 e decida se cabe no seu dia comum.</p><div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 mt-14">
             <figure className="max-w-sm mx-auto w-full md:max-w-none">
               <img
                 src={previaSumario}
@@ -668,7 +668,7 @@ const Index = () => {
             Você pode continuar colecionando emoção e travando no dia seguinte. Ou pode fazer hoje o primeiro dia pequeno, sem vontade mesmo, e marcar no Planner. Daqui a 30 dias, ou você tem 30 marcas, ou tem mais 30 desculpas. A escolha continua sendo sua. Agora ela tem um caminho. P.S.: Se você chegou até aqui, não foi por falta de emoção. Foi porque a emoção sozinha não resolveu. Começa pelo Dia 1 Pequeno e deixa a sequência falar por você. Garantia de 7 dias, acesso imediato.
           </p>
           <CTAButton>Quero começar o Dia 1 por R$ 19,97</CTAButton>
-          <p className="mt-6 text-sm text-foreground/60">R$ 19,97 • Pagamento único • Garantia de 7 dias</p>
+          <p className="mt-6 text-sm text-foreground/60">R$ 19,97 • Pagamento único • Garantia de 7 dias</p><p className="mt-10 font-serif italic text-accent text-xl md:text-2xl">A cena acaba. O dia seguinte fica.</p>
         </div>
       </section>
 
