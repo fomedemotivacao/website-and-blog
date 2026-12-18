@@ -10,7 +10,7 @@ function page({title,desc,url,image,body,jsonld}){
  let h=template.replace(/<title>.*?<\/title>/,`<title>${esc(title)}</title>`)
  .replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${esc(desc)}" />`);
  const extra=`<link rel="canonical" href="${url}" /><meta property="og:type" content="article" /><meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(desc)}" /><meta property="og:url" content="${url}" />${image?`<meta property="og:image" content="${esc(image)}" />`:''}<meta name="twitter:card" content="summary_large_image" />${jsonld?`<script type="application/ld+json">${JSON.stringify(jsonld)}</script>`:''}`;
- return h.replace('</head>',extra+'</head>').replace('<div id="root"></div>',`<div id="root">${body}</div>`);
+ return h.replace(/<link rel="preload" as="image"[^>]*>/,'').replace('</head>',extra+'</head>').replace('<div id="root"></div>',`<div id="root">${body}</div>`);
 }
 for(const p of posts){
  const url=`${site}/blog/${p.slug}`;
