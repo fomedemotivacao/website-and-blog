@@ -162,7 +162,7 @@ const Index = () => {
             <div className="relative animate-fade-in lg:justify-self-end">
               <div className="absolute -inset-16 bg-gradient-to-tr from-gold/30 via-accent/20 to-transparent blur-3xl rounded-full" />
               <img
-                src={cover}
+                src={cover} srcSet={`${coverSmall} 512w, ${cover} 720w`} sizes="(max-width: 1023px) calc(100vw - 3rem), 448px" decoding="async"
                 alt="Capa do Manual Do Insight à Ação"
                 className="relative w-full max-w-md mx-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.85)] rotate-[-2deg] hover:rotate-0 transition-transform duration-700"
                 width={720}
