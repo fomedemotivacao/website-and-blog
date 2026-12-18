@@ -33,10 +33,10 @@ export const postStrengthening = {
       "Quem mora na casa cuida dela um pouco por vez. Constância é esse cuidado repetido, mesmo quando ninguém está olhando.",
     ],
   },
-  "por-que-sua-forca-de-vontade-falha-antes-do-cafe-da-manha-e-o-que-faz": {
+  "por-que-sua-forca-de-vontade-falha-antes-do-cafe-da-manha-e-o-que-faze": {
     opening: [
       "O despertador toca e, antes mesmo de o café passar, a promessa da noite anterior já parece ter sido feita por outra pessoa. Você senta na beira da cama, olha o celular ainda no escuro e sente o dia pesar antes de começar.",
-      "Não é preguiça simples. É aquela manhã difícil em que o corpo pede mais cinco minutos, a cabeça lista tudo o que falta e a força de vontade, que parecia tão firme ontem, não aparece para negociar.",
+      "Não é preguiça simples. É aquela manhã difícil em que o corpo pede para ficar mais um pouco, a cabeça lista tudo o que falta e a força de vontade, que parecia tão firme ontem, não aparece para negociar.",
     ],
     closing: [
       "A emoção da noite passa. A manhã seguinte fica, com sono, pressa e café esfriando na xícara. A saída não é vencer o dia inteiro antes de levantar, e sim dar um passo pequeno num dia comum: pôr os pés no chão, beber água, abrir a janela e começar pela tarefa que está diante dos olhos.",
