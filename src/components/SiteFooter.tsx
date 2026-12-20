@@ -56,7 +56,7 @@ const SiteFooter = () => (
           <ul className="space-y-2 text-sm text-foreground/60">
             <li><Link to="/" className="hover:text-accent transition-colors">Início</Link></li>
             <li><Link to="/#beneficios" className="hover:text-accent transition-colors">Benefícios</Link></li>
-            <li><Link to="/blog" className="hover:text-accent transition-colors">Blog</Link></li>
+            <li><Link to="/blog/" className="hover:text-accent transition-colors">Blog</Link></li>
             <li><Link to="/#faq" className="hover:text-accent transition-colors">Perguntas frequentes</Link></li>
             <li>
               <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">

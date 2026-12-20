@@ -21,13 +21,13 @@ const resolveCover = (slug: string, image?: string) =>
 const BlogPost = () => {
   const { slug } = useParams();
   const redirectTo = slug ? removedPostRedirects[slug] : undefined;
-  if (redirectTo) return <Navigate to={`/blog/${redirectTo}`} replace />;
+  if (redirectTo) return <Navigate to={`/blog/${redirectTo}/`} replace />;
   const post = getPost(slug);
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to="/blog/" replace />;
 
   const related = posts.filter((p) => p.slug !== post.slug && !removedPostSlugs.has(p.slug)).slice(0, 3);
-  const postUrl = `${SITE_URL}/blog/${post.slug}`;
+  const postUrl = `${SITE_URL}/blog/${post.slug}/`;
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);
   const strengthening = (postStrengthening as Record<string, { opening: readonly string[]; closing: readonly string[] } | undefined>)[post.slug];
@@ -38,7 +38,7 @@ const BlogPost = () => {
       <Seo
         title={`${post.title} | Fome de Motivação`}
         description={post.description}
-        path={`/blog/${post.slug}`}
+        path={`/blog/${post.slug}/`}
         type="article"
         publishedTime={post.date}
         modifiedTime={effectiveModified}
@@ -60,13 +60,13 @@ const BlogPost = () => {
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: SITE_URL,
+                item: `${SITE_URL}/`,
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Blog",
-                item: `${SITE_URL}/blog`,
+                item: `${SITE_URL}/blog/`,
               },
               {
                 "@type": "ListItem",
@@ -102,12 +102,12 @@ const BlogPost = () => {
             author: {
               "@type": "Organization",
               name: "Fome de Motivação",
-              url: SITE_URL,
+              url: `${SITE_URL}/`,
             },
             publisher: {
               "@type": "Organization",
               name: "Fome de Motivação",
-              url: SITE_URL,
+              url: `${SITE_URL}/`,
               logo: {
                 "@type": "ImageObject",
                 url: `${SITE_URL}/og-image.jpg`,
@@ -117,7 +117,7 @@ const BlogPost = () => {
             },
             isPartOf: {
               "@type": "Blog",
-              "@id": `${SITE_URL}/blog`,
+              "@id": `${SITE_URL}/blog/`,
             },
           },
         ] as unknown as Record<string, unknown>}
@@ -127,7 +127,7 @@ const BlogPost = () => {
       <main>
         <article className="pt-32 pb-16 md:pt-40">
           <header className="max-w-3xl mx-auto px-6 lg:px-12 mb-12">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-accent hover:gap-3 transition-all mb-8">
+            <Link to="/blog/" className="inline-flex items-center gap-2 text-sm text-accent hover:gap-3 transition-all mb-8">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar para o blog
             </Link>
             <span className="block text-xs uppercase tracking-[0.25em] text-accent font-semibold mb-4">{post.category}</span>
@@ -207,7 +207,7 @@ const BlogPost = () => {
             )}
           </div>
 
-          {strengthening && (<div className="max-w-3xl mx-auto px-6 lg:px-12 mt-8"><p className="text-base leading-7"><a className="underline underline-offset-4" href="https://www.fomedemotivacao.com.br">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p></div>)}
+          {strengthening && (<div className="max-w-3xl mx-auto px-6 lg:px-12 mt-8"><p className="text-base leading-7"><a className="underline underline-offset-4" href="https://www.fomedemotivacao.com.br/">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p></div>)}
           <aside className="max-w-3xl mx-auto px-6 lg:px-12 mt-16" aria-label="Oferta do manual">
             <div className="rounded-2xl border border-accent/30 bg-card p-8 text-center shadow-elegant">
               <h2 className="font-serif text-2xl md:text-3xl mb-3">Quer aplicar isso com um método completo?</h2>
@@ -230,7 +230,7 @@ const BlogPost = () => {
               {related.map((p) => (
                 <Link
                   key={p.slug}
-                  to={`/blog/${p.slug}`}
+                  to={`/blog/${p.slug}/`}
                   className="group rounded-2xl border border-border bg-card shadow-soft overflow-hidden transition-all hover:-translate-y-1 hover:border-accent/50"
                 >
                   <div className="relative overflow-hidden h-36 bg-gradient-to-br from-accent/10 to-accent/5">

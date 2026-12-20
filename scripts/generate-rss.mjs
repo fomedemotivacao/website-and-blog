@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
 
-const SITE_URL = 'https://fomedemotivacao.com.br';
+const SITE_URL = 'https://www.fomedemotivacao.com.br';
 const RSS_TITLE = 'Fome de Motivacao - Blog';
 const RSS_DESCRIPTION = 'Artigos sobre motivacao, criptomoedas, tecnologia e desenvolvimento pessoal';
 const RSS_LANGUAGE = 'pt-br';
@@ -28,7 +28,7 @@ const rssItems = posts
   .sort((a, b) => new Date(b.date) - new Date(a.date))
   .map(post => {
     const pubDate = new Date(post.date).toUTCString();
-    const link = `${SITE_URL}/blog/${post.slug}`;
+    const link = `${SITE_URL}/blog/${post.slug}/`;
     const description = post.description || post.title;
 
     return `    <item>
@@ -45,7 +45,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title><![CDATA[${RSS_TITLE}]]></title>
-    <link>${SITE_URL}</link>
+    <link>${SITE_URL}/</link>
     <description><![CDATA[${RSS_DESCRIPTION}]]></description>
     <language>${RSS_LANGUAGE}</language>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>

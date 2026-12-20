@@ -33,28 +33,28 @@ const Blog = () => {
       <Seo
         title="Blog sobre motivação, clareza e execução | Fome de Motivação"
         description="Artigos práticos sobre motivação, disciplina, clareza mental e produtividade para sair da paralisia e transformar ideias em ação constante."
-        path="/blog"
+        path="/blog/"
         keywords="motivação, produtividade, clareza mental, disciplina, execução, hábitos, foco"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Blog",
-          "@id": `${SITE_URL}/blog`,
+          "@id": `${SITE_URL}/blog/`,
           name: "Blog Fome de Motivação",
           description: "Artigos sobre motivação, clareza mental, disciplina e execução.",
-          url: `${SITE_URL}/blog`,
+          url: `${SITE_URL}/blog/`,
           inLanguage: "pt-BR",
           publisher: {
             "@type": "Organization",
             name: "Fome de Motivação",
-            url: SITE_URL,
+            url: `${SITE_URL}/`,
           },
           blogPost: posts.map((p) => ({
             "@type": "BlogPosting",
-            "@id": `${SITE_URL}/blog/${p.slug}`,
+            "@id": `${SITE_URL}/blog/${p.slug}/`,
             headline: p.title,
             description: p.description,
             datePublished: p.date,
-            url: `${SITE_URL}/blog/${p.slug}`,
+            url: `${SITE_URL}/blog/${p.slug}/`,
             inLanguage: "pt-BR",
             author: { "@type": "Organization", name: "Fome de Motivação" },
           })),
@@ -111,7 +111,7 @@ const Blog = () => {
             {/* Post em destaque */}
             {featured && (
               <article className="group rounded-2xl border border-border bg-card shadow-soft overflow-hidden transition-all duration-300 hover:border-accent/50 hover:-translate-y-0.5">
-                <Link to={`/blog/${featured.slug}`} className="md:grid md:grid-cols-5 block">
+                <Link to={`/blog/${featured.slug}/`} className="md:grid md:grid-cols-5 block">
                   {/* Imagem de capa */}
                   <div className="md:col-span-2 relative overflow-hidden min-h-[220px] md:min-h-full bg-gradient-to-br from-accent/10 to-accent/5">
                     <img
@@ -182,7 +182,7 @@ const Blog = () => {
                     <div className="p-7 flex flex-col flex-1">
                       <span className="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">{post.category}</span>
                       <h2 className="font-serif text-xl leading-snug mb-3">
-                        <Link to={`/blog/${post.slug}`} className="hover:text-accent transition-colors">
+                        <Link to={`/blog/${post.slug}/`} className="hover:text-accent transition-colors">
                           {post.title}
                         </Link>
                       </h2>
@@ -192,7 +192,7 @@ const Blog = () => {
                         <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{post.readingTime}</span>
                       </div>
                       <Link
-                        to={`/blog/${post.slug}`}
+                        to={`/blog/${post.slug}/`}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-accent group-hover:gap-3 transition-all"
                         aria-label={`Ler artigo: ${post.title}`}
                       >

@@ -10,7 +10,7 @@ const links = [
   { label: "O Manual", to: "/", hash: "#dor" },
   { label: "Benefícios", to: "/", hash: "#beneficios" },
   { label: "Depoimentos", to: "/", hash: "#depoimentos" },
-  { label: "Blog", to: "/blog", hash: "" },
+  { label: "Blog", to: "/blog/", hash: "" },
   { label: "FAQ", to: "/", hash: "#faq" },
 ];
 

@@ -52,7 +52,7 @@ const Seo = ({
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE_URL}/#logo`,
