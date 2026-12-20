@@ -3,7 +3,12 @@ const root=process.cwd(), dist=path.join(root,'dist'), site='https://www.fomedem
 const src=fs.readFileSync(path.join(root,'src/data/posts.ts'),'utf8');
 const js=transformSync(src,{loader:'ts',format:'esm'}).code;
 fs.writeFileSync('/tmp/posts.mjs',js);
-const {posts}=await import('/tmp/posts.mjs');
+const {posts:allPosts}=await import('/tmp/posts.mjs');
+const rsrc=fs.readFileSync(path.join(root,'src/data/removedPosts.ts'),'utf8');
+const rjs=transformSync(rsrc,{loader:'ts',format:'esm'}).code;
+fs.writeFileSync('/tmp/removedPosts.mjs',rjs);
+const {removedPostSlugs}=await import('/tmp/removedPosts.mjs');
+const posts=allPosts.filter(p=>!removedPostSlugs.has(p.slug));
 const ssrc=fs.readFileSync(path.join(root,'src/data/postStrengthening.ts'),'utf8');
 const sjs=transformSync(ssrc,{loader:'ts',format:'esm'}).code;
 fs.writeFileSync('/tmp/postStrengthening.mjs',sjs);

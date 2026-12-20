@@ -5,7 +5,10 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
-import { posts } from "@/data/posts";
+import { posts as allPosts } from "@/data/posts";
+import { removedPostSlugs } from "@/data/removedPosts";
+
+const posts = allPosts.filter((p) => !removedPostSlugs.has(p.slug));
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";

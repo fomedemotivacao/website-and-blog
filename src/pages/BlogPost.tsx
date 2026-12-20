@@ -6,6 +6,7 @@ import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { getPost, posts } from "@/data/posts";
 import { postStrengthening } from "@/data/postStrengthening";
+import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
@@ -19,11 +20,13 @@ const resolveCover = (slug: string, image?: string) =>
 
 const BlogPost = () => {
   const { slug } = useParams();
+  const redirectTo = slug ? removedPostRedirects[slug] : undefined;
+  if (redirectTo) return <Navigate to={`/blog/${redirectTo}`} replace />;
   const post = getPost(slug);
 
   if (!post) return <Navigate to="/blog" replace />;
 
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = posts.filter((p) => p.slug !== post.slug && !removedPostSlugs.has(p.slug)).slice(0, 3);
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);

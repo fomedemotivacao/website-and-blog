@@ -19,7 +19,9 @@ if (!postsMatch) {
   process.exit(1);
 }
 
-const posts = new Function(`return ${postsMatch[1]}`)();
+const removedContent = readFileSync(join(rootDir, 'src', 'data', 'removedPosts.ts'), 'utf-8');
+const removedSlugs = new Set([...removedContent.matchAll(/^\s*"([^"]+)":\s*"/gm)].map(m => m[1]));
+const posts = new Function(`return ${postsMatch[1]}`)().filter(post => !removedSlugs.has(post.slug));
 
 const rssItems = posts
   .filter(post => post && post.slug && post.title && post.date)

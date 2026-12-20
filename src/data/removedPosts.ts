@@ -1,0 +1,35 @@
+// Lote seguro 1 de canibalização SEO, 20/12/2026: slug removido -> slug pilar.
+// Os artigos continuam em posts.ts; este filtro os tira da listagem, da rota,
+// do prerender, do sitemap e do RSS. Redirects 301 em public/_redirects.
+export const removedPostRedirects: Record<string, string> = {
+  "parar-de-se-comparar-com-os-outros-o-efeito-das-redes-sociais-na-autoi": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "por-que-parar-de-se-comparar-com-os-outros-nas-redes-sociais-pode-traz": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "como-parar-de-se-comparar-com-os-outros-nas-redes-sociais-e-recuperar-": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "para-de-se-comparar-com-os-outros-como-as-redes-sociais-distorcem-a-au": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "quando-o-espelho-vira-feed-como-parar-de-se-comparar-com-os-outros": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "parar-de-se-comparar-com-os-outros-redescobrindo-o-proprio-caminho-na-": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "parar-de-se-comparar-com-os-outros-como-as-redes-sociais-distorcem-a-a": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "quando-o-espelho-e-a-tela-como-as-redes-sociais-distorcem-a-autoimagem": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
+  "como-os-vinculos-que-cultivamos-moldam-quem-somos": "os-vinculos-que-nos-moldam",
+  "como-os-vinculos-que-cultivam-definem-quem-nos-tornamos": "os-vinculos-que-nos-moldam",
+  "a-arquitetura-invisivel-como-os-vinculos-que-cultivamos-definem-quem-n": "os-vinculos-que-nos-moldam",
+  "a-arquitetura-invisivel-como-os-vinculos-que-cultivamos-escrevem-nossa": "os-vinculos-que-nos-moldam",
+  "as-pessoas-que-voce-permite-por-perto-escrevem-capitulos-da-sua-histor": "os-vinculos-que-nos-moldam",
+  "as-pessoas-que-voce-permite-por-perto-estao-escrevendo-sua-historia-se": "os-vinculos-que-nos-moldam",
+  "como-tomar-decisoes-melhores-quando-o-mundo-oferece-muitas-opcoes": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "como-tomar-decisoes-melhores-em-um-mundo-cheio-de-opcoes": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "como-tomar-decisoes-melhores-quando-tudo-parece-possivel": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "como-decidir-melhor-em-um-mundo-cheio-de-opcoes": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "como-tomar-decisoes-melhores-quando-tudo-parece-uma-escolha": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "como-tomar-decisoes-melhores-quando-o-mundo-oferece-tantas-opcoes": "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na",
+  "por-que-gerenciar-energia-importa-mais-do-que-contar-horas": "gerenciar-energia-nao-horas-a-verdade-que-ninguem-te-conta-sobre-produ",
+  "por-que-gerenciar-energia-importa-mais-do-que-gerenciar-horas": "gerenciar-energia-nao-horas-a-verdade-que-ninguem-te-conta-sobre-produ",
+  "por-que-adiamos-o-que-realmente-importa-e-o-que-isso-nos-custa": "o-peso-invisivel-do-depois-por-que-adiamos-o-que-importa-e-o-custo-rea",
+  "por-que-adiamos-o-que-importa-e-o-custo-real-disso": "o-peso-invisivel-do-depois-por-que-adiamos-o-que-importa-e-o-custo-rea",
+  "por-que-dizer-nao-e-um-ato-de-respeito-proprio": "dizer-nao-sem-culpa-o-limite-que-protege-quem-voce-e",
+  "dizer-nao-como-atos-de-respeito-proprio": "dizer-nao-sem-culpa-o-limite-que-protege-quem-voce-e",
+  "o-perdao-nao-e-um-favor-que-voce-faz-para-quem-te-machucou": "o-perdao-nao-e-um-favor-que-voce-faz-para-o-outro-e-a-chave-da-sua-pro",
+  "como-as-pessoas-que-lidam-melhor-com-mudancas-pensam-diferente": "como-as-pessoas-que-lidam-bem-com-mudancas-pensam-diferente",
+};
+
+export const removedPostSlugs = new Set(Object.keys(removedPostRedirects));
