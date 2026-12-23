@@ -5786,8 +5786,8 @@ export const posts: Post[] = [
 
   {
     slug: "artigo-sobre-procrastinacao",
-    title: "Artigo sobre procrastinação",
-    description: "Reflexões sobre procrastinação para ajudar você a pensar melhor e agir com mais clareza.",
+    title: "Procrastinação: por que você adia o que importa e como começar",
+    description: "Você adia o que importa e sente o custo disso. Entenda o que sustenta a procrastinação e como começar com mais clareza.",
     date: "2026-09-29",
     readingTime: "13 min",
     category: "Produtividade",
@@ -8271,7 +8271,7 @@ export const posts: Post[] = [
   },
   {
     slug: "motivacao-sistemas-disciplina",
-    title: "Motivação oscila. Sistemas sustentam. A diferença que define os resultados",
+    title: "Você não precisa de vontade todos os dias: sistemas que sustentam sua disciplina",
     description:
       "Motivação é real, mas é instável por natureza. Entenda como construir sistemas simples que mantêm a execução funcionando mesmo quando o entusiasmo some e o dia não coopera.",
     date: "2026-08-05",
