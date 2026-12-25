@@ -34,6 +34,9 @@ fs.writeFileSync(path.join(dist,'blog','index.html'),page({title:'Blog | Fome de
 const today=new Date().toISOString().slice(0,10);
 const urls=[['/',today],['/blog/',today],...posts.map(p=>[`/blog/${p.slug}/`,p.date>today?today:p.date])];
 fs.writeFileSync(path.join(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u,d])=>`<url><loc>${site}${u}</loc><lastmod>${d}</lastmod></url>`).join('')}</urlset>`);
+
+const uniqueUrls=[...new Map(urls.map(u=>[u[0],u])).values()];
+fs.writeFileSync(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+uniqueUrls.map(u=>`<url><loc>${site}${u[0]}</loc><lastmod>${u[1]}</lastmod></url>`).join('')+'</urlset>');
 console.log('prerender',posts.length,'posts');
 
 const rssPosts=[...posts].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,50);
