@@ -35,6 +35,11 @@
 - Deploy Cloudflare Pages sucesso (runs 153/154). OG slug ao vivo: SVG 200.
 - fix(og) [[slug]].ts: removido atributo x duplicado do rect e marca manualdoinsightaacao.com.br -> fomedemotivacao.com.br.
 
+## Prerender/JSON-LD limpos (2026-12-25)
+- scripts/clean.mjs: equivalente build-time de src/lib/cleanContent.ts.
+- 88c11fb scripts/prerender.mjs reescrito: cleanBlocks nos blocos, cleanBlockText em titulo/descricao, JSON-LD Article com headline/description limpos, lista /blog/ e RSS limpos, sitemap deduplicado so canonicas vivas.
+- Validado ao vivo apos deploy: artigo pilar quando-o-espelho... sem termos meta na pagina; sitemap.xml valido com URLs www /blog/<slug>/.
+
 ## Vazamento de prompt (2026-12-25)
 - Padrao encontrado ao vivo no pilar quando-o-espelho-das-redes-sociais-distorce-quem-somos: blocos meta em ingles (We need to produce/avoid, We must, Lets draft, Now article, Check for, anti-IA patterns, I used, Paragraph N, End article) e referencias [n] sem lista.
 - posts.ts tem 2,68 MB e nao e editavel com seguranca no GitHub web; busca de codigo nao indexa o conteudo. Correcao aplicada na renderizacao para TODOS os artigos: src/lib/cleanContent.ts (cleanBlocks) aplicado em src/pages/BlogPost.tsx. Remove blocos meta PT/EN, linhas meta em caixa alta e referencias [n]/(n) sem lista; preserva conteudo util e voz voce; nao inventa provas.
