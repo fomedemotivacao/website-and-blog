@@ -30,6 +30,14 @@
 ## Regras para proximos lotes (sem apagar em massa sem este mapa)
 - Preservar URL com impressao/clique/indexada, salvo 301 para pilar equivalente.
 - Duplicata fraca: adicionar slug em removedPosts.ts -> 301 para pilar, fora do sitemap e de links internos.
+
+## Atualizacao 2026-12-25 (deploy OK)
+- Deploy Cloudflare Pages sucesso (runs 153/154). OG slug ao vivo: SVG 200.
+- fix(og) [[slug]].ts: removido atributo x duplicado do rect e marca manualdoinsightaacao.com.br -> fomedemotivacao.com.br.
+- /og-image.jpg: regra em public/_redirects + middleware 302 para /og/fome-de-motivacao (validar apos deploy fc03e9d).
+- Descoberta: public/_redirects NAO era aplicado ao vivo (artigo removido caia em /blog/). fc03e9d: functions/_middleware.ts agora faz 301 dos 28 slugs de removedPostRedirects para o pilar, 302 /og-image.jpg e 301 sem-www->www.
+- Contagens: lote1/lote2 consolidado = 28 slugs redirecionados (comparacao 8, vinculos 6, paralisia 6, energia 2, adiamento 2, dizer-nao 2, perdao 1, mudancas 1), fora do sitemap. GSC desempenho 3 meses: 97 impressoes, 0 cliques, 56 paginas com impressao (preservadas; redirects so para pilar equivalente).
+- Sitemap ao vivo apos deploy: sem os 28 removidos; deduplicacao exata no prerender. Restantes sao canonicas vivas; proximos lotes so com slug exato + checagem de impressao/indexacao.
 - Angulo salvavel: reescrever titulo/abertura/estrutura para intencao distinta, sem inventar provas/dados.
 - Sitemap final: somente canonicas vivas, sem duplicatas exatas (garantido pelo prerender apos deploy).
 - Solicitar indexacao apenas de pilares estrategicos, dentro da cota diaria.
