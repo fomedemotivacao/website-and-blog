@@ -34,6 +34,11 @@
 ## Atualizacao 2026-12-25 (deploy OK)
 - Deploy Cloudflare Pages sucesso (runs 153/154). OG slug ao vivo: SVG 200.
 - fix(og) [[slug]].ts: removido atributo x duplicado do rect e marca manualdoinsightaacao.com.br -> fomedemotivacao.com.br.
+
+## Vazamento de prompt (2026-12-25)
+- Padrao encontrado ao vivo no pilar quando-o-espelho-das-redes-sociais-distorce-quem-somos: blocos meta em ingles (We need to produce/avoid, We must, Lets draft, Now article, Check for, anti-IA patterns, I used, Paragraph N, End article) e referencias [n] sem lista.
+- posts.ts tem 2,68 MB e nao e editavel com seguranca no GitHub web; busca de codigo nao indexa o conteudo. Correcao aplicada na renderizacao para TODOS os artigos: src/lib/cleanContent.ts (cleanBlocks) aplicado em src/pages/BlogPost.tsx. Remove blocos meta PT/EN, linhas meta em caixa alta e referencias [n]/(n) sem lista; preserva conteudo util e voz voce; nao inventa provas.
+- Validado ao vivo apos deploy: pilar espelho sem blocos meta visiveis na abertura/corpo amostrado. Restante exato: limpar a fonte posts.ts/content fora do editor web (script local) para o HTML prerenderizado/JSON-LD tambem nascer limpo; ate la o sanitizador cobre a exibicao.
 - /og-image.jpg: regra em public/_redirects + middleware 302 para /og/fome-de-motivacao (validar apos deploy fc03e9d).
 - Descoberta: public/_redirects NAO era aplicado ao vivo (artigo removido caia em /blog/). fc03e9d: functions/_middleware.ts agora faz 301 dos 28 slugs de removedPostRedirects para o pilar, 302 /og-image.jpg e 301 sem-www->www.
 - Contagens: lote1/lote2 consolidado = 28 slugs redirecionados (comparacao 8, vinculos 6, paralisia 6, energia 2, adiamento 2, dizer-nao 2, perdao 1, mudancas 1), fora do sitemap. GSC desempenho 3 meses: 97 impressoes, 0 cliques, 56 paginas com impressao (preservadas; redirects so para pilar equivalente).
