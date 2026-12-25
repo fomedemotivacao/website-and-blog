@@ -16,14 +16,13 @@ export function isLeakedBlock(text: string): boolean {
   const t = text.trim();
   if (!t) return true;
   if (LEAKED_BLOCK.test(t)) return true;
-  // Linha meta curta em caixa alta com dois-pontos (ex.: "SEU FOCO AGORA: ...")
   if (/^[A-ZÀ-Ú0-9 ,\-]{8,60}:\s/.test(t) && t.length < 220) return true;
   return false;
 }
 
-export function cleanBlocks<T extends { text: string }>(blocks: T[]): T[] {
+export function cleanBlocks(blocks: string[]): string[] {
   return blocks
-    .filter((b) => !isLeakedBlock(b.text))
-    .map((b) => ({ ...b, text: cleanBlockText(b.text) }))
-    .filter((b) => b.text.length > 0);
+    .filter((b) => !isLeakedBlock(b))
+    .map((b) => cleanBlockText(b))
+    .filter((b) => b.length > 0);
 }
