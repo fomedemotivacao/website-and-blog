@@ -1,7 +1,7 @@
 // Remove vazamentos de prompt/instrucao de geracao e referencias numeradas sem lista,
 // preservando o conteudo util e a voz em segunda pessoa (voce).
 const LEAKED_BLOCK =
-  /(aqui est[aá] o que voc[eê] pode aproveitar|seu foco agora|o que voc[eê] pode aproveitar|instru[cç][oõ]es? (para|de) (a )?gera[cç][aã]o|prompt|como modelo de linguagem|n[aã]o invente|sem inventar|tom de voz:|p[uú]blico[- ]alvo:|palavra[- ]chave:|meta descri[cç][aã]o:|t[ií]tulo sugerido:|estrutura do (texto|artigo):|escreva (um|o) (texto|artigo)|gere (um|o) (texto|artigo))/i;
+  /(aqui est[aá] o que voc[eê] pode aproveitar|seu foco agora|o que voc[eê] pode aproveitar|instru[cç][oõ]es? (para|de) (a )?gera[cç][aã]o|\bprompt\b|como modelo de linguagem|n[aã]o invente|sem inventar|tom de voz:|p[uú]blico[- ]alvo:|palavra[- ]chave:|meta descri[cç][aã]o:|t[ií]tulo sugerido:|estrutura do (texto|artigo):|escreva (um|o) (texto|artigo)|gere (um|o) (texto|artigo)|we need to (produce|write|create)|we must (write|produce|ensure|avoid|include)|let'?s (draft|write|produce|structure|think)|now (the )?article|end (of )?(the )?article|check for (any|the)|paragraph \d+|word count|target keyword|seo title|meta description|as an ai|in this article,? we (will|need)|the user (wants|asked|request)|system prompt|developer prompt)/i;
 
 function textOf(block: unknown): string {
   if (typeof block === "string") return block;
