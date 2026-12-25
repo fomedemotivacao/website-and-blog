@@ -1,153 +1,43 @@
-/**
- * Cloudflare Pages Function — Dynamic OG Image Generator
- * Route: /og/:slug
- *
- * Fluxo:
- *   1. Lê o slug da URL
- *   2. Busca metadados do post no KV (ou fallback hardcoded via posts.ts embutido)
- *   3. Busca imagem relevante no Unsplash usando a categoria/tags do post
- *   4. Renderiza HTML com sobreposição de título + marca
- *   5. Retorna redirect para a imagem Unsplash com headers de cache longos
- *
- * Variáveis de ambiente necessárias (Cloudflare Pages → Settings → Environment variables):
- *   UNSPLASH_API_KEY — sua Access Key do Unsplash (https://unsplash.com/developers)
- */
-
 interface Env {
-  UNSPLASH_API_KEY: string;
+  UNSPLASH_API_KEY?: string;
 }
 
-const SITE_NAME = "Manual do Insight à Ação";
-const SITE_URL  = "https://manualdoinsightaacao.com.br";
-
-// Mapa slug → { title, description, category, tags[] }
-// Mantido em sync com src/data/posts.ts — atualizar ao adicionar posts.
-const POST_META: Record<string, { title: string; description: string; category: string; tags: string[] }> = {
-  "paralisia-por-analise-como-sair": {
-    title: "Paralisia por análise: por que pensar demais impede a ação",
-    description: "Entenda por que o excesso de análise trava decisões e como sair do ciclo.",
-    category: "Produtividade",
-    tags: ["paralisia por análise", "tomada de decisão", "produtividade"],
-  },
-  "motivacao-sistemas-disciplina": {
-    title: "Motivação oscila. Sistemas sustentam.",
-    description: "Como construir sistemas simples que mantêm a execução funcionando.",
-    category: "Mentalidade",
-    tags: ["motivação", "sistemas", "disciplina"],
-  },
-  "clareza-mental-rotina-e-decisoes": {
-    title: "Clareza mental não é um dom. É uma prática.",
-    description: "Um ritual simples de revisão diária organiza as prioridades reais.",
-    category: "Clareza",
-    tags: ["clareza mental", "rotina", "prioridades"],
-  },
-  "por-que-boas-ideias-morrem": {
-    title: "Por que boas ideias morrem",
-    description: "O caminho entre o insight e a execução.",
-    category: "Execução",
-    tags: ["insight", "execução", "ideias"],
-  },
-  "disciplina-nos-dias-ruins": {
-    title: "Disciplina nos dias ruins",
-    description: "O que a consistência real parece de perto.",
-    category: "Mentalidade",
-    tags: ["disciplina", "consistência", "hábitos"],
-  },
-  "metas-comportamento-e-revisao": {
-    title: "Metas que funcionam",
-    description: "Por que o objetivo não é o problema — o comportamento é.",
-    category: "Produtividade",
-    tags: ["metas", "objetivos", "planejamento"],
-  },
-};
-
-// Palavras-chave em inglês por categoria para busca no Unsplash
-const CATEGORY_KEYWORDS: Record<string, string> = {
-  "Produtividade": "productivity focus work desk minimal",
-  "Mentalidade": "mindset focus determination lion strength",
-  "Clareza": "clarity morning light calm mind zen",
-  "Execução": "action execution momentum movement",
-  "Disciplina": "discipline routine consistency training",
-  "Hábitos": "habits routine morning ritual",
-  default: "motivation inspiration success focus",
-};
-
-function buildUnsplashQuery(meta: { category: string; tags: string[] }): string {
-  const base = CATEGORY_KEYWORDS[meta.category] ?? CATEGORY_KEYWORDS["default"];
-  // Pega a primeira tag em inglês aproximado (slug da tag)
-  const tagSlug = meta.tags[0]?.replace(/\s+/g, "-").toLowerCase() ?? "";
-  return encodeURIComponent(`${base} ${tagSlug}`.trim());
+function escapeXml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// Gera uma OG image como redirect para a imagem Unsplash
-// (1200×630 crop) com headers de cache de 7 dias
+function fallbackSvg(slug: string): Response {
+  const title = escapeXml(slug.replace(/-/g, " ").slice(0, 80) || "Fome de Motivacao");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#111827"/><text x="600" y="300" fill="#ffffff" font-family="sans-serif" font-size="54" font-weight="700" text-anchor="middle">Fome de Motivacao</text><text x="600" y="370" fill="#d1d5db" font-family="sans-serif" font-size="30" text-anchor="middle">${title}</text></svg>`;
+  return new Response(svg, {
+    status: 200,
+    headers: {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}
+
 export async function onRequest(context: {
   request: Request;
   env: Env;
-  params: { slug: string };
+  params: { slug?: string };
 }): Promise<Response> {
-  const { slug } = context.params;
-  const apiKey   = context.env.UNSPLASH_API_KEY;
-
-  if (!apiKey) {
-    return new Response("UNSPLASH_API_KEY não configurada.", { status: 500 });
-  }
-
-  const meta = POST_META[slug];
-
-  if (!meta) {
-    // Slug desconhecido — usa imagem padrão do site
-    return Response.redirect(`${SITE_URL}/og-image.jpg`, 302);
-  }
-
-  const query = buildUnsplashQuery(meta);
-
+  const slug = decodeURIComponent(context.params.slug || "");
+  const apiKey = context.env.UNSPLASH_API_KEY;
+  if (!apiKey) return fallbackSvg(slug);
   try {
-    // Busca uma foto relevante no Unsplash (landscape, 1200×630)
-    const unsplashUrl =
-      `https://api.unsplash.com/photos/random` +
-      `?query=${query}` +
-      `&orientation=landscape` +
-      `&content_filter=high` +
-      `&client_id=${apiKey}`;
-
-    const res  = await fetch(unsplashUrl, { cf: { cacheTtl: 3600 } } as RequestInit);
-
-    if (!res.ok) {
-      throw new Error(`Unsplash ${res.status}: ${await res.text()}`);
-    }
-
-    const data = (await res.json()) as {
-      urls: { raw: string; full: string; regular: string };
-      user: { name: string; links: { html: string } };
-    };
-
-    // URL da imagem em 1200×630 via parâmetros da API Unsplash
-    const imageUrl =
-      `${data.urls.raw}` +
-      `&w=1200&h=630&fit=crop&crop=entropy&auto=format&q=85`;
-
-    // Registra o download conforme exigência da API Unsplash
-    // (fire-and-forget, sem await)
-    fetch(
-      `https://api.unsplash.com/photos/${encodeURIComponent((data as any).id)}/download` +
-        `?client_id=${apiKey}`
-    ).catch(() => {});
-
-    // Retorna redirect permanente para a imagem com cache longo
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: imageUrl,
-        "Cache-Control": "public, max-age=604800, s-maxage=604800", // 7 dias
-        "CDN-Cache-Control": "max-age=604800",
-        "X-Unsplash-Author": data.user.name,
-        "X-Unsplash-Profile": data.user.links.html,
-      },
-    });
-  } catch (err) {
-    console.error("[og/[slug]] Erro ao buscar Unsplash:", err);
-    // Fallback: imagem padrão do site
-    return Response.redirect(`${SITE_URL}/og-image.jpg`, 302);
+    const query = encodeURIComponent(slug.replace(/-/g, " ") || "motivation");
+    const res = await fetch(
+      `https://api.unsplash.com/photos/random?query=${query}&orientation=landscape`,
+      { headers: { Authorization: `Client-ID ${apiKey}` } },
+    );
+    if (!res.ok) return fallbackSvg(slug);
+    const data = (await res.json()) as { urls?: { regular?: string } };
+    const imageUrl = data.urls?.regular;
+    if (!imageUrl) return fallbackSvg(slug);
+    return Response.redirect(imageUrl, 302);
+  } catch {
+    return fallbackSvg(slug);
   }
 }
