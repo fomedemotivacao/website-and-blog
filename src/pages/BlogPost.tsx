@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getPost, posts } from "@/data/posts";
 import { postStrengthening } from "@/data/postStrengthening";
 import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
+import { cleanBlocks } from "@/lib/cleanContent";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
@@ -54,7 +55,8 @@ const BlogPost = () => {
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);
   const strengthening = (postStrengthening as Record<string, { opening: readonly string[]; closing: readonly string[] } | undefined>)[post.slug];
-  const blocks = strengthening ? [...strengthening.opening, ...post.content, ...strengthening.closing] : post.content;
+  const rawBblocks = strengthening ? [...strengthening.opening, ...post.content, ...strengthening.closing] : post.content;
+  const blocks = cleanBlocks(rawBblocks);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
