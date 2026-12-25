@@ -107,10 +107,10 @@ function buildSvg(title: string, category: string, description: string): string 
 
   <!-- Logotipo bottom-right -->
   <text x="1120" y="580" font-family="Georgia,'Times New Roman',serif" font-size="20" fill="#4a4535" text-anchor="end">Fome de Motivação</text>
-  <rect x="1120" y="560" width="80" height="1" fill="#4a4535" x="1040"/>
+  <rect x="1120" y="560" width="80" height="1" fill="#4a4535"/>
 
   <!-- Marca d'água sutil -->
-  <text x="80" y="590" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#3a3526">manualdoinsightaacao.com.br</text>
+  <text x="80" y="590" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#3a352a">fomedemotivacao.com.br</text>
 </svg>`;
 }
 
