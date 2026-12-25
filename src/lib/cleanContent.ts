@@ -3,6 +3,12 @@
 const LEAKED_BLOCK =
   /(aqui est[aá] o que voc[eê] pode aproveitar|seu foco agora|o que voc[eê] pode aproveitar|instru[cç][oõ]es? (para|de) (a )?gera[cç][aã]o|prompt|como modelo de linguagem|n[aã]o invente|sem inventar|tom de voz:|p[uú]blico[- ]alvo:|palavra[- ]chave:|meta descri[cç][aã]o:|t[ií]tulo sugerido:|estrutura do (texto|artigo):|escreva (um|o) (texto|artigo)|gere (um|o) (texto|artigo))/i;
 
+function textOf(block: unknown): string {
+  if (typeof block === "string") return block;
+  if (block && typeof block === "object" && "text" in block) return String((block as { text: unknown }).text ?? "");
+  return "";
+}
+
 export function cleanBlockText(text: string): string {
   return text
     .replace(/\[\d{1,3}\]/g, "")
@@ -20,9 +26,14 @@ export function isLeakedBlock(text: string): boolean {
   return false;
 }
 
-export function cleanBlocks(blocks: string[]): string[] {
+// Aceita blocos string ou { text } e devolve no mesmo formato.
+export function cleanBlocks<T>(blocks: T[]): T[] {
   return blocks
-    .filter((b) => !isLeakedBlock(b))
-    .map((b) => cleanBlockText(b))
-    .filter((b) => b.length > 0);
+    .filter((b) => !isLeakedBlock(textOf(b)))
+    .map((b) =>
+      typeof b === "string"
+        ? (cleanBlockText(b) as T)
+        : ({ ...(b as object), text: cleanBlockText(textOf(b)) } as T),
+    )
+    .filter((b) => textOf(b).length > 0);
 }
