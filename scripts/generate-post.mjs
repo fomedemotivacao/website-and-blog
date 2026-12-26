@@ -629,7 +629,7 @@ if (depth !== 0) {
   process.exit(1);
 }
 let conteudoFinal=newContent;
-                if(regenerando){const marcador='slug: "'+slug+'"';const primeiro=conteudoFinal.indexOf(marcador);const segundo=conteudoFinal.indexOf(marcador,primeiro+1);if(segundo>-1){const inicio=conteudoFinal.lastIndexOf('\n  {',segundo);const fim=conteudoFinal.indexOf('\n  },',segundo);if(inicio>-1&&fim>-1)conteudoFinal=conteudoFinal.slice(0,inicio)+conteudoFinal.slice(fim+5);}
+                if(regenerando){const marcador='slug: "'+slug+'"';const primeiro=conteudoFinal.indexOf(marcador);const segundo=conteudoFinal.indexOf(marcador,primeiro+1);if(segundo>-1){const inicio=conteudoFinal.lastIndexOf('\n  {',segundo);const fim=conteudoFinal.indexOf('\n  },',segundo);if(inicio>-1&&fim>-1)conteudoFinal=conteudoFinal.slice(0,inicio)+conteudoFinal.slice(fim+5);}}
 writeFileSync(postsPath, conteudoFinal, 'utf-8');
 
 console.log('💾 posts.ts atualizado!');
