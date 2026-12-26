@@ -485,7 +485,7 @@ const unsplashResult = await unsplashPromise;
 // ─── Extrai título, resumo e parágrafos ──────────────────────────────────────
 
 const lines = rawArticle.split('\n');
-let titleLine = lines.find(l => l.startsWith('# '))?.replace(/^#\s+/, '').trim() || `Artigo sobre ${tema}`;
+let titleLine=(lines.find(l=>l.startsWith('# '))||'').slice(2).trim()||temaEfetivo;
 const resumoLine = lines.find(l => l.startsWith('RESUMO:'))?.replace(/^RESUMO:\s*/, '').trim() || `Reflexões sobre ${tema} para ajudar você a pensar melhor e agir com mais clareza.`;
 
 // FIX: filtra linhas de metadado da IA (ex: "Note: The article length is approximately...")
