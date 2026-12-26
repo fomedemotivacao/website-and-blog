@@ -435,7 +435,7 @@ let tentativa = 0;
 
 while (tentativa < MAX_TENTATIVAS) {
   tentativa++;
-  console.log(`\n⏳ Tentativa ${tentativa}/${MAX_TENTATIVAS} — chamando OpenRouter...`);
+  console.log('Tentativa '+tentativa);
 
   const aiResponse = await callOpenRouterWithFallback(messages, modelo);
   const candidato = aiResponse.choices?.[0]?.message?.content;
