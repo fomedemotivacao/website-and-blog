@@ -575,8 +575,7 @@ if (existingSlugs.has(slug)&&!regenerando) {
 // ─── Monta bloco do novo post ─────────────────────────────────────────────────
 
 // CRÍTICO: sanitiza parágrafos antes de serializar para evitar corrupção do posts.ts
-// JSON.stringify já escapa aspas duplas e newlines — sanitizeParagraph neutraliza
-// os demais caracteres perigosos (backticks, ${, travessões, colchetes, etc.)
+// JSON.stringify já escapa aspas duplas e newlines — sanitizeParagraph neutraliza/// os demais caracteres perigosos (backticks, ${, travessões, colchetes, etc.)
 const escapedParagraphs = paragraphs
   .map(p => `     ${JSON.stringify(sanitizeParagraph(p))}`)
   .join(',\n');
