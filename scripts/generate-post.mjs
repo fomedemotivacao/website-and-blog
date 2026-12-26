@@ -576,14 +576,12 @@ if (existingSlugs.has(slug)&&!regenerando) {
 
 
 const escapedParagraphs = paragraphs
-  .map(p => `     ${JSON.stringify(sanitizeParagraph(p))}`)
+  .map(p=>JSON.stringify(sanitizeParagraph(p)))
   .join(',\n');
 
-const imageCreditField = imageCredit
-  ?`,\n    imageCredit: { author: ${JSON.stringify(imageCredit.author)}, authorLink: ${JSON.stringify(imageCredit.authorLink)}, unsplashLink: ${JSON.stringify(imageCredit.unsplashLink)} }`
-  : '';
+const imageCreditField=imageCredit?',imageCredit:'+JSON.stringify(imageCredit):'';
 
-const newPostBlock = ` {\n    slug: "${slug}",\n    title: ${JSON.stringify(titleLine)},\n    description: ${JSON.stringify(resumoLine)},\n    date: "${postDate}",\n    readingTime: "${readingTime}",\n    category: ${JSON.stringify(category)},\n    tags: ${JSON.stringify(tags)},\n    wordCount: ${wordCount},\n    offerEbook: ${ofereceEbook},\n    image: ${JSON.stringify(imageUrl)}${imageCreditField},\n    content: [\n${escapedParagraphs}\n    ],\n  }`;
+const newPostBlock =` {\n    slug: "${slug}",\n    title: ${JSON.stringify(titleLine)},\n    description: ${JSON.stringify(resumoLine)},\n    date: "${postDate}",\n    readingTime: "${readingTime}",\n    category: ${JSON.stringify(category)},\n    tags: ${JSON.stringify(tags)},\n    wordCount: ${wordCount},\n    offerEbook: ${ofereceEbook},\n    image: ${JSON.stringify(imageUrl)}${imageCreditField},\n    content: [\n${escapedParagraphs}\n    ],\n  }`;
 
 // ─── Insere no topo do array posts ───────────────────────────────────────────
 // FIX 1: replace mais específico — remove apenas espaços/newlines iniciais do slice,
