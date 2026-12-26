@@ -11,14 +11,16 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          p=pathlib.Path('scripts/generate-post.mjs')
-          s=p.read_text(encoding='utf-8')
-          print('linhas', s.count(chr(10))+1)
-          for ch in ['`','{','}','(',')','[',']',chr(8216),chr(8217),chr(8220),chr(8221)]:
-              print(repr(ch), s.count(ch))
+          s=pathlib.Path('scripts/generate-post.mjs').read_text(encoding='utf-8')
+          bal=0
           for i,line in enumerate(s.splitlines(),1):
-              if chr(8216) in line or chr(8217) in line:
-                  print('curva', i, line[:220])
+              d=line.count('(')-line.count(')')
+              bal+=d
+              if d!=0:
+                  print('paren',i,'delta',d,'bal',bal,line[:240])
+          print('balanco final paren',bal)
+          for n in [447,448,449,560,584,627]:
+              print('linha',n,repr(s.splitlines()[n-1]))
           PY
       - name: Node check
         run: node --check scripts/generate-post.mjs
