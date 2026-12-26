@@ -418,7 +418,7 @@ Voz: fale com voce, sem travessao no titulo, resumo e texto.
 Completo: 4 subtitulos ##, secao ## Conclusao, frase final com ponto final.
 Nao repita estes titulos recentes, exceto reescrever o mesmo se tema_desc for um deles: ${recentTitles.join(' | ')}
 Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [resumo até 200 caracteres].`;
-`;
+
 const messages = [
   { role: 'system', content: systemPrompt },
   { role: 'user', content: userPrompt },
@@ -638,7 +638,4 @@ atualizarSitemap(slug, postDate);
 
 }
 }
-}
-}
-}
-}
+
