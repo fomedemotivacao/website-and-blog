@@ -486,7 +486,7 @@ const unsplashResult = await unsplashPromise;
 
 const lines = rawArticle.split('\n');
 let titleLine=(lines.find(l=>l.startsWith('# '))||'').slice(2).trim()||temaEfetivo;
-const resumoLine = lines.find(l => l.startsWith('RESUMO:'))?.replace(/^RESUMO:\s*/, '').trim() || `Reflexões sobre ${tema} para ajudar você a pensar melhor e agir com mais clareza.`;
+const resumoLine=(lines[1]||'').slice(7).trim()||'Reflexoes para voce.';
 
 // FIX: filtra linhas de metadado da IA (ex: "Note: The article length is approximately...")
 // além das linhas de título e resumo já descartadas anteriormente.
@@ -631,7 +631,7 @@ if (depth !== 0) {
   process.exit(1);
 }
 let conteudoFinal=newContent;
-                if(regenerando){const marcador='slug: "'+slug+'"';const primeiro=conteudoFinal.indexOf(marcador);const segundo=conteudoFinal.indexOf(marcador,primeiro+1);if(segundo>-1){const inicio=conteudoFinal.lastIndexOf('\n  {',segundo);const fim=conteudoFinal.indexOf('\n  },',segundo);if(inicio>-1&&fim>-1)conteudoFinal=conteudoFinal.slice(0,inicio)+conteudoFinal.slice(fim+5);}
+                if(regenerando){const marcador= 'slug: "'+slug+'"';const primeiro=conteudoFinal.indexOf(marcador);const segundo=conteudoFinal.indexOf(marcador,primeiro+1);if(segundo>-1){const inicio=conteudoFinal.lastIndexOf('\n  {',segundo);const fim=conteudoFinal.indexOf('\n  },',segundo);if(inicio>-1&&fim>-1)conteudoFinal=conteudoFinal.slice(0,inicio)+conteudoFinal.slice(fim+5);}
 writeFileSync(postsPath, conteudoFinal, 'utf-8');
 
 console.log('💾 posts.ts atualizado!');
