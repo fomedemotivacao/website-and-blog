@@ -441,7 +441,7 @@ while (tentativa < MAX_TENTATIVAS) {
   const candidato = aiResponse.choices?.[0]?.message?.content;
 
   if (!candidato || candidato.trim().length < 200) {
-    console.warn(`⚠️  Tentativa ${tentativa}: resposta vazia ou muito curta (${candidato?.length ?? 0} chars). Tentando novamente...`);
+    console.warn('Resposta curta');
     continue;
   }
 
@@ -452,7 +452,7 @@ while (tentativa < MAX_TENTATIVAS) {
 
   const palavrasCandidato = conteudoCandidato.split(/\s+/).length;
 
-  console.log(`📏 Tentativa ${tentativa}: ${palavrasCandidato} palavras geradas.`);
+  console.log(palavrasCandidato);
   const titCand=(linhasCandidato.find(l=>l.startsWith('# '))||'').slice(2).trim();
   const slugCand=slugify(titCand);
   const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=4&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
@@ -461,21 +461,22 @@ while (tentativa < MAX_TENTATIVAS) {
 
   
   if (palavrasCandidato >= MIN_PALAVRAS) {
-    console.log(`✅ Mínimo de ${MIN_PALAVRAS} palavras atingido na tentativa ${tentativa}!`);
+    console.log('Aprovado');
     rawArticle = candidato;
     break;
   }
 
-  console.warn(`⚠️  Tentativa ${tentativa}: apenas ${palavrasCandidato} palavras — mínimo é ${MIN_PALAVRAS}. Tentando novamente...`);
+  console.warn('Curto');
 }
 
 if (!rawArticle) {
-  console.error(`❌ Não foi possível gerar um artigo com ${MIN_PALAVRAS}+ palavras após ${MAX_TENTATIVAS} tentativas. Abortando.`);
+  console.error('Sem artigo');
   process.exit(1);
-}
+  }
+
   
 
-console.log(`\n✅ Artigo aprovado! Tamanho: ${rawArticle.length} chars`);
+console.log('Aprovado');
 
 // ─── Aguarda imagem do Unsplash ───────────────────────────────────────────────
 
