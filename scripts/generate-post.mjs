@@ -540,7 +540,7 @@ if (unsplashResult) {
     unsplashLink: unsplashResult.unsplashLink,
   };
 } else {
-  imageUrl = `/og/${slug}`;
+  imageUrl='/og/'+slug
   console.log('📷 Usando imagem OG gerada dinamicamente:', imageUrl);
 }
 
@@ -563,15 +563,12 @@ const tags = [palavraChave, tema, 'desenvolvimento pessoal', 'mentalidade', 'aut
   .filter((v, i, a) => v && a.indexOf(v) === i)
   .slice(0, 5);
 
-console.log(`📌 Slug: ${slug}`);
-console.log(`📂 Categoria: ${category}`);
-console.log(`📖 Palavras: ~${wordCount}`);
-console.log(`🖼️  Imagem final: ${imageUrl}`);
+
 
 // ─── Verifica duplicata de slug ───────────────────────────────────────────────
 
 if (existingSlugs.has(slug)&&!regenerando) {
-  console.error(`❌ Slug "${slug}" já existe! Abortando para evitar duplicata.`);
+  
   process.exit(1);
 }
 
@@ -581,14 +578,14 @@ if (existingSlugs.has(slug)&&!regenerando) {
 // JSON.stringify já escapa aspas duplas e newlines — sanitizeParagraph neutraliza
 // os demais caracteres perigosos (backticks, ${, travessões, colchetes, etc.)
 const escapedParagraphs = paragraphs
-  .map(p => `      ${JSON.stringify(sanitizeParagraph(p))}`)
+  .map(p => `     ${JSON.stringify(sanitizeParagraph(p))}`)
   .join(',\n');
 
 const imageCreditField = imageCredit
-  ? `,\n    imageCredit: { author: ${JSON.stringify(imageCredit.author)}, authorLink: ${JSON.stringify(imageCredit.authorLink)}, unsplashLink: ${JSON.stringify(imageCredit.unsplashLink)} }`
+  ?`,\n    imageCredit: { author: ${JSON.stringify(imageCredit.author)}, authorLink: ${JSON.stringify(imageCredit.authorLink)}, unsplashLink: ${JSON.stringify(imageCredit.unsplashLink)} }`
   : '';
 
-const newPostBlock = `  {\n    slug: "${slug}",\n    title: ${JSON.stringify(titleLine)},\n    description: ${JSON.stringify(resumoLine)},\n    date: "${postDate}",\n    readingTime: "${readingTime}",\n    category: ${JSON.stringify(category)},\n    tags: ${JSON.stringify(tags)},\n    wordCount: ${wordCount},\n    offerEbook: ${ofereceEbook},\n    image: ${JSON.stringify(imageUrl)}${imageCreditField},\n    content: [\n${escapedParagraphs}\n    ],\n  }`;
+const newPostBlock = ` {\n    slug: "${slug}",\n    title: ${JSON.stringify(titleLine)},\n    description: ${JSON.stringify(resumoLine)},\n    date: "${postDate}",\n    readingTime: "${readingTime}",\n    category: ${JSON.stringify(category)},\n    tags: ${JSON.stringify(tags)},\n    wordCount: ${wordCount},\n    offerEbook: ${ofereceEbook},\n    image: ${JSON.stringify(imageUrl)}${imageCreditField},\n    content: [\n${escapedParagraphs}\n    ],\n  }`;
 
 // ─── Insere no topo do array posts ───────────────────────────────────────────
 // FIX 1: replace mais específico — remove apenas espaços/newlines iniciais do slice,
@@ -627,7 +624,7 @@ for (const ch of arraySection) {
   }
 }
 if (depth !== 0) {
-  console.error(`❌ posts.ts ficaria com sintaxe inválida (depth=${depth}). Abortando para não corromper o arquivo.`);
+  
   process.exit(1);
 }
 let conteudoFinal=newContent;
@@ -642,10 +639,4 @@ atualizarSitemap(slug, postDate);
 
 // ─── Resumo final ─────────────────────────────────────────────────────────────
 
-console.log(`🎉 Post publicado: "${titleLine}"`);
-console.log(`📅 Data: ${postDate}`);
-console.log(`📖 Palavras: ${wordCount} | Leitura: ${readingTime}`);
-if (imageCredit) {
-  console.log(`📸 Crédito da imagem: ${imageCredit.author} via Unsplash`);
-}
-console.log(`🗺️  URL do post: https://fomedemotivacao.com.br/blog/${slug}`);
+
