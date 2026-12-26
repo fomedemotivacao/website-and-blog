@@ -6,54 +6,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Diagnostico de pilha
+      - name: Linhas com crase
         if: always()
         run: |
           python3 - <<'PY'
           import pathlib
           s=pathlib.Path('scripts/generate-post.mjs').read_text(encoding='utf-8')
-          stack=[];i=0;line=1;prev=''
-          while i<len(s):
-              c=s[i];n=s[i+1] if i+1<len(s) else ''
-              if c==chr(10): line+=1;i+=1;stack.pop() if stack and stack[-1][0]=='//' else None;continue
-              top=stack[-1][0] if stack else ''
-              if top=='//':
-                  i+=1;continue
-              if top=='/*':
-                  if c=='*' and n=='/': stack.pop();i+=2
-                  else: i+=1
-                  continue
-              if top in ("'",'"'):
-                  if c==chr(92): i+=2;continue
-                  if c==top: stack.pop()
-                  i+=1;continue
-              if top=='`':
-                  if c==chr(92): i+=2;continue
-                  if c=='`': stack.pop();i+=1;prev='x';continue
-                  if c=='$' and n=='{': stack.append(('${',line));i+=2;prev='{';continue
-                  i+=1;continue
-              if c=='/' and n=='/': stack.append(('//',line));i+=2;continue
-              if c=='/' and n=='*': stack.append(('/*',line));i+=2;continue
-              if c in ("'",'"','`'): stack.append((c,line));i+=1;continue
-              if c=='/' and prev in '=(:,!&|?{;':
-                  i+=1;incl=False
-                  while i<len(s):
-                      if s[i]==chr(92): i+=2;continue
-                      if s[i]=='[': incl=True
-                      if s[i]==']': incl=False
-                      if s[i]=='/' and not incl: i+=1;break
-                      if s[i]==chr(10): line+=1
-                      i+=1
-                  prev='x';continue
-              if c in '([{': stack.append((c,line))
-              elif c in ')]}':
-                  pairs={')':'(',']':'[','}':'{'}
-                  if stack and stack[-1][0]==pairs[c]: stack.pop()
-                  elif c=='}' and stack and stack[-1][0]=='${': stack.pop()
-                  else: print('mismatch',line,c,'topo',stack[-3:])
-              if not c.isspace(): prev=c
-              i+=1
-          print('pilha final',stack)
+          for i,line in enumerate(s.splitlines(),1):
+              if chr(96) in line:
+                  print(i,line.count(chr(96)),repr(line[:260]))
           PY
       - name: Node check
         run: node --check scripts/generate-post.mjs
