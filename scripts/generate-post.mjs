@@ -416,7 +416,7 @@ ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 
 Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
 Voz: fale com voce, sem travessao no titulo, resumo e texto.
 Completo: 4 subtitulos ##, secao ## Conclusao, frase final com ponto final.
-Nao repita estes titulos recentes, exceto reescrever o mesmo se tema_desc for um deles: ${recentTitles.join(' | ')
+Nao repita estes titulos recentes, exceto reescrever o mesmo se tema_desc for um deles: ${recentTitles.join(' | ')}
 Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [resumo até 200 caracteres].`;
 const messages = [
   { role: 'system', content: systemPrompt },
