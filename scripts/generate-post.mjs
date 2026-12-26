@@ -519,9 +519,9 @@ for (const line of contentLines) {
 if (buffer.trim()) paragraphs.push(buffer.trim());
 
 const wordCount = contentLines.join(' ').split(/\s+/).length;
-const readingTime = `${Math.max(5, Math.round(wordCount / 200))} min`;
+const readingTime='7 min';
 
-console.log(`✅ Contagem de palavras final: ${wordCount} palavras.`);
+
 
 // ─── Imagem final: Unsplash ou fallback /og/{slug} ───────────────────────────
 
