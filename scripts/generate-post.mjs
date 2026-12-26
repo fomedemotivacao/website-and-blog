@@ -108,7 +108,7 @@ async function callOpenRouterWithFallback(messages, primaryModel) {
     const response = await callOpenRouter({
       model,
       messages,
-      max_tokens: 4500,
+      max_tokens: 8000,
       temperature: 0.85,
     });
 
@@ -355,12 +355,12 @@ console.log(`📊 Posts existentes: ${totalExistingPosts}`);
 console.log(`📝 Novo artigo: #${contadorArtigo} | offerEbook: ${ofereceEbook}`);
 
 const existingSlugs = new Set(slugMatches.map(m => m[1]));
-
+const recentSlugs=[...existingSlugs].slice(0,40);
 let temaIdx = totalExistingPosts % TEMAS_BANCO.length;
 let temaDefault = TEMAS_BANCO[temaIdx];
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i <TEMAS_BANCO.length; i++) {
   const candidateSlug = slugify(temaDefault.tema);
-  const jaExiste = [...existingSlugs].some(s => s.includes(candidateSlug.split('-')[0]));
+  const jaExiste = [...recentSlugs].some(s => s.includes(candidateSlug.split('-')[0]));
   if (!jaExiste) break;
   temaIdx = (temaIdx + 1) % TEMAS_BANCO.length;
   temaDefault = TEMAS_BANCO[temaIdx];
@@ -384,15 +384,18 @@ const promptMestreMatch = promptMestreRaw.match(/export const PROMPT_MESTRE = `(
 if (!promptMestreMatch) throw new Error('Não foi possível extrair PROMPT_MESTRE');
 const PROMPT_MESTRE = promptMestreMatch[1];
 
-// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
+
+const existingTitles = [...postsRaw.matchAll(/title:\s*"([^"]+)"/g)].map(m => m[1]);
+const existingTitleSlugs = new Set(existingTitles.map(t => slugify(t)));
+const recentTitles = existingTitles.slice(0, 40);// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
 
 console.log('🖼️  Buscando imagem no Unsplash...');
 const unsplashPromise = buscarImagemUnsplash(tema);
 
 // ─── Monta prompts ────────────────────────────────────────────────────────────
-
+const temaEfetivo = (process.env.TEMA_INPUT || '').trim() || tema;
 const systemPrompt = PROMPT_MESTRE
-  .replace('{tema_desc}', tema)
+  .replace('{tema_desc}',temaEfetivo)
   .replace('{angulo}', angulo)
   .replace('{sensacao}', sensacao)
   .replace('{palavra_chave}', palavraChave)
@@ -402,7 +405,7 @@ const systemPrompt = PROMPT_MESTRE
 const userPrompt = `Gere agora um artigo completo seguindo todas as instruções do prompt mestre.
 
 Variáveis para este artigo:
-- tema_desc: ${tema}
+- tema_desc: ${temaEfetivo}
 - angulo: ${angulo}
 - sensacao: ${sensacao}
 - palavra_chave: ${palavraChave}
@@ -410,8 +413,11 @@ Variáveis para este artigo:
 - oferecer_ebook: ${ofereceEbook}
 
 ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 1.300 e 1.700 palavras.
+Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
+Voz: fale com voce, sem travessao no titulo, resumo e texto.
+Completo: 4 subtitulos ##, secao ## Conclusao, frase final com ponto final.
+Nao repita estes titulos recentes, exceto reescrever o mesmo se tema_desc for um deles: ${recentTitles.join(' | ')
 Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [resumo até 200 caracteres].`;
-
 const messages = [
   { role: 'system', content: systemPrompt },
   { role: 'user', content: userPrompt },
@@ -421,6 +427,7 @@ const messages = [
 
 const MAX_TENTATIVAS = 15;
 const MIN_PALAVRAS = 1200;
+
 
 let rawArticle = null;
 let tentativa = 0;
@@ -441,10 +448,17 @@ while (tentativa < MAX_TENTATIVAS) {
   const conteudoCandidato = linhasCandidato
     .filter(l => !l.startsWith('# ') && !l.startsWith('RESUMO:') && l.trim() !== '' && !isAIMetadata(l))
     .join(' ');
+
   const palavrasCandidato = conteudoCandidato.split(/\s+/).length;
 
   console.log(`📏 Tentativa ${tentativa}: ${palavrasCandidato} palavras geradas.`);
+  const titCand=(linhasCandidato.find(l=>l.startsWith('# '))||'').slice(2).trim();
+  const slugCand=slugify(titCand);
+  const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=4&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
+  const repetido=slugCand!==slugify(temaEfetivo)&&(existingSlugs.has(slugCand)||existingTitleSlugs.has(slugCand));
+  if(!completo||repetido){console.warn('Rejeitado incompleto ou repetido: '+titCand);continue;}
 
+  
   if (palavrasCandidato >= MIN_PALAVRAS) {
     console.log(`✅ Mínimo de ${MIN_PALAVRAS} palavras atingido na tentativa ${tentativa}!`);
     rawArticle = candidato;
@@ -458,6 +472,7 @@ if (!rawArticle) {
   console.error(`❌ Não foi possível gerar um artigo com ${MIN_PALAVRAS}+ palavras após ${MAX_TENTATIVAS} tentativas. Abortando.`);
   process.exit(1);
 }
+  
 
 console.log(`\n✅ Artigo aprovado! Tamanho: ${rawArticle.length} chars`);
 
@@ -468,11 +483,13 @@ const unsplashResult = await unsplashPromise;
 // ─── Extrai título, resumo e parágrafos ──────────────────────────────────────
 
 const lines = rawArticle.split('\n');
-const titleLine = lines.find(l => l.startsWith('# '))?.replace(/^#\s+/, '').trim() || `Artigo sobre ${tema}`;
+let titleLine = lines.find(l => l.startsWith('# '))?.replace(/^#\s+/, '').trim() || `Artigo sobre ${tema}`;
 const resumoLine = lines.find(l => l.startsWith('RESUMO:'))?.replace(/^RESUMO:\s*/, '').trim() || `Reflexões sobre ${tema} para ajudar você a pensar melhor e agir com mais clareza.`;
 
 // FIX: filtra linhas de metadado da IA (ex: "Note: The article length is approximately...")
 // além das linhas de título e resumo já descartadas anteriormente.
+  
+  
 const contentLines = lines.filter(l =>
   !l.startsWith('# ') && !l.startsWith('RESUMO:') && l.trim() !== '' && !isAIMetadata(l)
 ).map(l => l.trim());
@@ -489,6 +506,7 @@ for (const line of contentLines) {
     if (buffer.trim()) { paragraphs.push(buffer.trim()); buffer = ''; }
     paragraphs.push(line);
   } else {
+  
     buffer += (buffer ? ' ' : '') + line;
     if (buffer.length > 280 && /[.?!]$/.test(buffer)) {
       paragraphs.push(buffer.trim());
@@ -505,9 +523,10 @@ console.log(`✅ Contagem de palavras final: ${wordCount} palavras.`);
 
 // ─── Imagem final: Unsplash ou fallback /og/{slug} ───────────────────────────
 
-const slug = slugify(titleLine);
+let slug = slugify(titleLine);
 const postDate = today();
-
+const regenerando=existingSlugs.has(slugify(temaEfetivo));
+if(regenerando){slug=slugify(temaEfetivo);titleLine=temaEfetivo;
 let imageUrl;
 let imageCredit = null;
 
@@ -549,7 +568,7 @@ console.log(`🖼️  Imagem final: ${imageUrl}`);
 
 // ─── Verifica duplicata de slug ───────────────────────────────────────────────
 
-if (existingSlugs.has(slug)) {
+if (existingSlugs.has(slug)&&!regenerando) {
   console.error(`❌ Slug "${slug}" já existe! Abortando para evitar duplicata.`);
   process.exit(1);
 }
@@ -609,8 +628,9 @@ if (depth !== 0) {
   console.error(`❌ posts.ts ficaria com sintaxe inválida (depth=${depth}). Abortando para não corromper o arquivo.`);
   process.exit(1);
 }
-
-writeFileSync(postsPath, newContent, 'utf-8');
+let conteudoFinal=newContent;
+                if(regenerando){const marcador='slug: "'+slug+'"';const primeiro=conteudoFinal.indexOf(marcador);const segundo=conteudoFinal.indexOf(marcador,primeiro+1);if(segundo>-1){const inicio=conteudoFinal.lastIndexOf('\n  {',segundo);const fim=conteudoFinal.indexOf('\n  },',segundo);if(inicio>-1&&fim>-1)conteudoFinal=conteudoFinal.slice(0,inicio)+conteudoFinal.slice(fim+5);}
+writeFileSync(postsPath, conteudoFinal, 'utf-8');
 
 console.log('💾 posts.ts atualizado!');
 
