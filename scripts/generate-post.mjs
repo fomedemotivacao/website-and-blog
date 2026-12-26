@@ -581,7 +581,7 @@ const escapedParagraphs = paragraphs
 
 const imageCreditField=imageCredit?',imageCredit:'+JSON.stringify(imageCredit):'';
 
-const newPostBlock =` {\n    slug: "${slug}",\n    title: ${JSON.stringify(titleLine)},\n    description: ${JSON.stringify(resumoLine)},\n    date: "${postDate}",\n    readingTime: "${readingTime}",\n    category: ${JSON.stringify(category)},\n    tags: ${JSON.stringify(tags)},\n    wordCount: ${wordCount},\n    offerEbook: ${ofereceEbook},\n    image: ${JSON.stringify(imageUrl)}${imageCreditField},\n    content: [\n${escapedParagraphs}\n    ],\n  }`;
+const newPostBlock='{slug: '+JSON.stringify(slug)+',title: '+JSON.stringify(titleLine)+',description: '+JSON.stringify(resumoLine)+',date: '+JSON.stringify(postDate)+',readingTime: '+JSON.stringify(readingTime)+',category: '+JSON.stringify(category)+',tags: '+JSON.stringify(tags)+',wordCount: '+wordCount+',offerEbook: '+ofereceEbook+',image: '+JSON.stringify(imageUrl)+imageCreditField+',content: ['+escapedParagraphs+']\n  }';
 
 // ─── Insere no topo do array posts ───────────────────────────────────────────
 // FIX 1: replace mais específico — remove apenas espaços/newlines iniciais do slice,
