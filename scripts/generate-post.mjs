@@ -637,5 +637,5 @@ atualizarSitemap(slug, postDate);
 
 
 }
-}
+
 
