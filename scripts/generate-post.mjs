@@ -20,18 +20,18 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import https from 'https';
 
-// ─── Modelos de fallback — ATUALIZADO AGOSTO 2026 ────────────────────────────
+// ─── Modelos de fallback — ATUALIZADO DEZEMBRO 2026 ────────────────────────────
 // Lista verificada em openrouter.ai/models (modelos :free com endpoint ativo)
 // Se o modelo principal der 429 ou 404, tenta os próximos automaticamente
 const FALLBACK_MODELS = [
   'google/gemma-4-26b-a4b-it:free',          // Gemma 4 26B — multimodal, estável
-  'nvidia/nemotron-3-super-120b-a12b:free',  // Nemotron 120B — raciocínio geral
-  'nvidia/nemotron-3-nano-30b-a3b:free',     // Nemotron 30B — rápido e leve
-  'openai/gpt-oss-20b:free',                  // GPT OSS 20B — assistente geral
-  'inclusionai/ling-3.0-flash:free',          // Ling 3.0 Flash — instruções gerais
-  'nvidia/nemotron-3-ultra-550b-a55b:free',  // Nemotron Ultra 550B — longo contexto
-  'poolside/laguna-xs-2.1:free',             // Laguna XS — coding + instrução
-  'poolside/laguna-s-2.1:free',              // Laguna S — coding + instrução
+  'z-ai/glm-5.3:free',
+  'prime-intellect/intellect-4:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'particle-ai/particle-1:free',
+  'recursive/flint-v1.1:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
