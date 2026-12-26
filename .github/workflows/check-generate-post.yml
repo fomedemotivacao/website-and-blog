@@ -1,0 +1,24 @@
+name: Check generate-post syntax
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnostico de caracteres
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('scripts/generate-post.mjs')
+          s=p.read_text(encoding='utf-8')
+          print('linhas', s.count(chr(10))+1)
+          for ch in ['`','{','}','(',')','[',']',chr(8216),chr(8217),chr(8220),chr(8221)]:
+              print(repr(ch), s.count(ch))
+          for i,line in enumerate(s.splitlines(),1):
+              if chr(8216) in line or chr(8217) in line:
+                  print('curva', i, line[:220])
+          PY
+      - name: Node check
+        run: node --check scripts/generate-post.mjs
