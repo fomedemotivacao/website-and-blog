@@ -639,3 +639,6 @@ atualizarSitemap(slug, postDate);
 }
 }
 }
+}
+}
+}
