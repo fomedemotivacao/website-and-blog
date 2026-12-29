@@ -49,11 +49,11 @@ function slugify(text) {
 }
 
 function today() {
-  const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Belem' }));
   return d.toISOString().split('T')[0];
 }
 
-function httpsGet(url) {
+const STOP_WORDS=new Set(['a','o','e','de','da','do','das','dos','em','no','na','nos','nas','para','por','com','sem','que','se','ao','aos','um','uma','voce','quando','como','mais','muito','sobre']); function titleWords(t){return new Set(slugify(t).split('-').filter(w=>w.length>2&&!STOP_WORDS.has(w)));} function tooSimilar(a,b){const A=titleWords(a);const B=titleWords(b);if(!A.size||!B.size)return false;const inter=[...A].filter(w=>B.has(w)).length;return inter/Math.min(A.size,B.size)>=0.6;} function makeExcerpt(resumo,paragraphs){let ex=(resumo||'').trim();const generic=/reflexoes-para-voce/.test(slugify(ex));const opening=(paragraphs||[]).filter(p=>p&&!p.startsWith('## ')).join(' ').trim();const sentences=opening.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);if(!ex||generic||ex.length<80)ex=sentences[0]||ex;for(const s of sentences){if(ex.length>=140)break;if(!ex.includes(s))ex=(ex+' '+s).trim();}if(ex.length>160)ex=ex.slice(0,160).replace(/\s+\S*$/,'').trim();return ex;} function httpsGet(url) {
   return new Promise((resolve, reject) => {
     https.get(url, (res) => {
       let data = '';
@@ -344,7 +344,7 @@ function isAIMetadata(line) {
 // ─── Lê posts.ts e conta artigos existentes ──────────────────────────────────
 
 const postsPath = 'src/data/posts.ts';
-const postsRaw = readFileSync(postsPath, 'utf-8');
+const postsRaw = readFileSync(postsPath, 'utf-8'); const hojeBelem=today(); const datasExistentes=[...postsRaw.matchAll(/date:\s*["'](\d{4}-\d{2}-\d{2})["']/g)].map(m=>m[1]); if(datasExistentes.includes(hojeBelem)){console.log('Ja existe artigo de hoje ('+hojeBelem+', America/Belem). Encerrando sem gerar e sem publicar.');process.exit(0);}
 
 const slugMatches = [...postsRaw.matchAll(/slug:\s*"([^"]+)"/g)];
 const totalExistingPosts = slugMatches.length;
@@ -387,7 +387,7 @@ const PROMPT_MESTRE = promptMestreMatch[1];
 
 const existingTitles = [...postsRaw.matchAll(/title:\s*"([^"]+)"/g)].map(m => m[1]);
 const existingTitleSlugs = new Set(existingTitles.map(t => slugify(t)));
-const recentTitles = existingTitles.slice(0, 40);// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
+const recentTitles = existingTitles.slice(0, 14);// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
 
 console.log('🖼️  Buscando imagem no Unsplash...');
 const unsplashPromise = buscarImagemUnsplash(tema);
@@ -416,8 +416,8 @@ ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 
 Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
 Voz: fale com voce, sem travessao no titulo, resumo e texto.
 Completo: 4 subtitulos ##, secao ## Conclusao, frase final com ponto final.
-Nao repita estes titulos recentes, exceto reescrever o mesmo se tema_desc for um deles: ${recentTitles.join(' | ')}
-Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [resumo até 200 caracteres].`;
+Nao repita tema igual ou quase igual aos ultimos 14 artigos. Titulos recentes proibidos: ${recentTitles.join(' | ')}
+Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [140 a 160 caracteres, voz voce, a partir da cena de abertura, sem generico].`;
 
 const messages = [
   { role: 'system', content: systemPrompt },
@@ -456,7 +456,7 @@ while (tentativa < MAX_TENTATIVAS) {
   const titCand=(linhasCandidato.find(l=>l.startsWith('# '))||'').slice(2).trim();
   const slugCand=slugify(titCand);
   const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=4&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
-  const repetido=slugCand!==slugify(temaEfetivo)&&(existingSlugs.has(slugCand)||existingTitleSlugs.has(slugCand));
+  const parecido=slugCand!==slugify(temaEfetivo)&&recentTitles.some(t=>tooSimilar(titCand,t)); const repetido=parecido||slugCand!==slugify(temaEfetivo)&&(existingSlugs.has(slugCand)||existingTitleSlugs.has(slugCand));
   if(!completo||repetido){console.warn('Rejeitado incompleto ou repetido: '+titCand);continue;}
 
   
@@ -486,7 +486,7 @@ const unsplashResult = await unsplashPromise;
 
 const lines = rawArticle.split('\n');
 let titleLine=(lines.find(l=>l.startsWith('# '))||'').slice(2).trim()||temaEfetivo;
-const resumoLine=(lines[1]||'').slice(7).trim()||'Reflexoes para voce.';
+let resumoLine=makeExcerpt(((lines.find(l=>l.startsWith('RESUMO:'))||'').slice(7).trim()),paragraphs);
 
 // FIX: filtra linhas de metadado da IA (ex: "Note: The article length is approximately...")
 // além das linhas de título e resumo já descartadas anteriormente.
