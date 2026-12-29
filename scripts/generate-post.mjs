@@ -486,7 +486,7 @@ const unsplashResult = await unsplashPromise;
 
 const lines = rawArticle.split('\n');
 let titleLine=(lines.find(l=>l.startsWith('# '))||'').slice(2).trim()||temaEfetivo;
-let resumoLine=makeExcerpt(((lines.find(l=>l.startsWith('RESUMO:'))||'').slice(7).trim()),paragraphs);
+let resumoLine=((lines.find(l=>l.startsWith('RESUMO:'))||'').slice(7).trim());
 
 // FIX: filtra linhas de metadado da IA (ex: "Note: The article length is approximately...")
 // além das linhas de título e resumo já descartadas anteriormente.
@@ -516,7 +516,7 @@ for (const line of contentLines) {
     }
   }
 }
-if (buffer.trim()) paragraphs.push(buffer.trim());
+if (buffer.trim()) paragraphs.push(buffer.trim()); resumoLine=makeExcerpt(resumoLine,paragraphs);
 
 const wordCount = contentLines.join(' ').split(/\s+/).length;
 const readingTime='7 min';
