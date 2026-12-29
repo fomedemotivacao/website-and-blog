@@ -3,14 +3,14 @@ import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Seo from "@/components/Seo";
-import { Button } from "@/components/ui/button";
+
 import { getPost, posts } from "@/data/posts";
 import { postStrengthening } from "@/data/postStrengthening";
 import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
 import { cleanBlocks } from "@/lib/cleanContent";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
-const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
+
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
@@ -233,19 +233,7 @@ const BlogPost = () => {
           </div>
 
           {strengthening && (<div className="max-w-3xl mx-auto px-6 lg:px-12 mt-8"><p className="text-base leading-7"><a className="underline underline-offset-4" href="https://www.fomedemotivacao.com.br/">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p></div>)}
-          <aside className="max-w-3xl mx-auto px-6 lg:px-12 mt-16" aria-label="Oferta do manual">
-            <div className="rounded-2xl border border-accent/30 bg-card p-8 text-center shadow-elegant">
-              <h2 className="font-serif text-2xl md:text-3xl mb-3">Quer aplicar isso com um método completo?</h2>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                O Manual do Insight à Ação reúne o passo a passo para transformar clareza em execução diária. Acesso imediato por R$ 19,97.
-              </p>
-              <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer">
-                <Button className="bg-gradient-cta text-primary-foreground font-bold rounded-full px-8 py-6 text-base shadow-cta hover:opacity-95">
-                  Quero meu acesso agora
-                </Button>
-              </a>
-            </div>
-          </aside>
+          <aside className="max-w-3xl mx-auto px-6 lg:px-12 mt-16" aria-label="Manual Do Insight à Ação"><p className="text-base md:text-lg text-foreground/80 leading-relaxed">Se você sente tudo isso na leitura e trava no dia seguinte, o Manual Do Insight à Ação foi feito para esse ponto exato: 30 dias, um exercício por dia, mesmo sem vontade. Você pode <a href="https://www.fomedemotivacao.com.br/" className="text-accent underline hover:opacity-80 transition-opacity">conhecer com calma aqui</a>.</p></aside>
         </article>
 
         <nav aria-label="Artigos relacionados" className="py-16 border-t border-border">
