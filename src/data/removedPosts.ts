@@ -1,7 +1,7 @@
 // Lote seguro 1 de canibalização SEO, 20/12/2026: slug removido -> slug pilar.
 // Os artigos continuam em posts.ts; este filtro os tira da listagem, da rota,
 // do prerender, do sitemap e do RSS. Redirects 301 em public/_redirects.
-export const removedPostRedirects: Record<string, string> = {
+export const removedPostRedirects: Record<string, string> = {   "o-peso-invisivel-do-que-deixamos-para-depois": "o-que-realmente-evitamos-quando-deixamos-para-depois",   "paralisia-por-analise-como-sair": "a-paralisia-da-escolha-e-o-peso-de-nao-decidir",   "persistencia-ou-teimosia-a-linha-invisivel-que-separa-o-crescimento-do": "persistencia-com-consciencia-a-linha-fina-entre-continuar-e-teimar",   "quando-a-busca-pela-perfeicao-vira-bloqueio": "o-que-realmente-muda-quando-voce-para-de-se-proteger-do-erro",
   "parar-de-se-comparar-com-os-outros-o-efeito-das-redes-sociais-na-autoi": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
   "por-que-parar-de-se-comparar-com-os-outros-nas-redes-sociais-pode-traz": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
   "como-parar-de-se-comparar-com-os-outros-nas-redes-sociais-e-recuperar-": "quando-o-espelho-das-redes-sociais-distorce-quem-somos",
