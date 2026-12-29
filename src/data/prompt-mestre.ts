@@ -437,7 +437,7 @@ Não inclua notas editoriais, disclaimers ou avisos ao final do artigo.
 
 A primeira linha deve ser: \`# Título do Artigo\`
 
-A segunda linha pode conter: \`RESUMO: [resumo de até 200 caracteres]\`
+A segunda linha pode conter: \`RESUMO: [140 a 160 caracteres, em voz você, a partir da cena de abertura do artigo, sem texto genérico]\`
 
 Depois desenvolva o artigo normalmente.
 
