@@ -1,6 +1,6 @@
-import { Seo } from "@/components/Seo";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 
 const sections = [
   {
