@@ -5,6 +5,7 @@ import ScrollToHash from "@/components/ScrollToHash";
 import Index from "./pages/Index.tsx";
 const Blog = lazy(() => import("./pages/Blog.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
+const Estatisticas = lazy(() => import("./pages/Estatisticas.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const BlogAds = () => {
@@ -15,7 +16,7 @@ const BlogAds = () => {
     const script = document.createElement("script");
     script.async = true;
     script.crossOrigin = "anonymous";
-    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3852156013923150";
+    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3852156013928327";
     document.head.appendChild(script);
   }, [pathname]);
   return null;
@@ -30,6 +31,7 @@ const App = () => (
         <Route path="/" element={<Index />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/estatisticas-procrastinacao-habitos-disciplina" element={<Estatisticas />} />
         <Route path="*" element={<NotFound />} />
       </Routes></Suspense>
     </BrowserRouter>
