@@ -76,8 +76,8 @@ const Blog = () => {
             <span className="italic text-accent">não com discurso vazio</span>
           </h1>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto leading-relaxed">
-            Conteúdos práticos sobre clareza mental, disciplina, foco e execução para quem quer sair da paralisia e agir todos os dias.
-          </p>
+            Conteúdos práticos sobre clareza mental, disciplina, foco e execução para quem quer sair da paralisia e agir todos os dias.</p>
+          <p className="mt-5 text-sm text-foreground/60">Dados com fonte: <Link to="/estatisticas-procrastinacao-habitos-disciplina/" className="text-accent font-semibold hover:underline">estatísticas sobre procrastinação, hábitos e disciplina</Link></p>
         </div>
       </section>
 
