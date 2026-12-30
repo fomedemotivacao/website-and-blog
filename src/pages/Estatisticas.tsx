@@ -35,7 +35,7 @@ const sections = [
 
 export default function Estatisticas() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background">
       <Seo
         title="Estatísticas sobre procrastinação, hábitos e disciplina | Fome de Motivação"
         description="Números com fonte sobre procrastinação, tempo para formar hábito, intenção e ação, e acompanhamento de progresso. Atualizada em 30/12/2026."
@@ -43,39 +43,31 @@ export default function Estatisticas() {
       />
       <SiteHeader />
       <main>
-        <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
-          <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, hsl(24 95% 53% / 0.14), transparent 70%)" }} />
-          <div className="container relative max-w-3xl mx-auto text-center">
-            <p className="text-primary text-xs font-bold tracking-[0.25em] uppercase mb-5">Dados com fonte · Atualizada em 30/12/2026</p>
-            <h1 className="font-display text-4xl md:text-6xl font-black leading-[1.05] tracking-tight">
-              Estatísticas sobre procrastinação, hábitos e disciplina
-            </h1>
+        <section className="bg-gradient-hero pt-32 pb-16">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto text-center">
+              <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-4">Dados com fonte · Atualizada em 30/12/2026</p>
+              <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">Estatísticas sobre procrastinação, hábitos e disciplina</h1>
+            </div>
           </div>
         </section>
-        <article className="container max-w-3xl mx-auto pb-24">
-          <p className="text-lg md:text-xl text-white/85 leading-relaxed">
-            Você não adia porque falta informação. Você adia porque intenção forte muda pouco o comportamento, e os números abaixo mostram onde a alavanca realmente está. Cada dado vem com a fonte original para você conferir e citar.
-          </p>
-          {sections.map((section) => (
-            <section key={section.title} className="mt-14">
-              <h2 className="font-display text-2xl md:text-3xl font-black tracking-tight mb-5">{section.title}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="text-white/80 leading-relaxed text-base md:text-lg mb-5">{paragraph}</p>
-              ))}
+        <article className="container mx-auto px-4 py-16">
+          <div className="max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-foreground/80 leading-relaxed">Você não adia porque falta informação. Você adia porque intenção forte muda pouco o comportamento, e os números abaixo mostram onde a alavanca realmente está. Cada dado vem com a fonte original para você conferir e citar.</p>
+            {sections.map((section) => (
+              <section key={section.title} className="mt-14">
+                <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-5">{section.title}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)} className="text-foreground/75 leading-relaxed text-base md:text-lg mb-5">{paragraph}</p>
+                ))}
+              </section>
+            ))}
+            <section className="mt-14 rounded-2xl border border-border bg-card p-6 md:p-8">
+              <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-5">Como citar esta página</h2>
+              <p className="text-foreground/75 leading-relaxed text-base md:text-lg mb-5">Fome de Motivação, 2026. Estatísticas sobre procrastinação, hábitos e disciplina.{" "}<a className="text-accent font-semibold hover:underline break-all" href="https://www.fomedemotivacao.com.br/estatisticas-procrastinacao-habitos-disciplina/">https://www.fomedemotivacao.com.br/estatisticas-procrastinacao-habitos-disciplina/</a></p>
+              <p className="text-foreground/75 leading-relaxed text-base md:text-lg">Os números pertencem aos estudos citados. Esta página organiza, traduz e mostra os limites. Nenhum número aqui prova um produto. Eles mostram onde o seu dia trava e qual alavanca tem evidência.</p>
             </section>
-          ))}
-          <section className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-            <h2 className="font-display text-2xl md:text-3xl font-black tracking-tight mb-5">Como citar esta página</h2>
-            <p className="text-white/80 leading-relaxed text-base md:text-lg mb-5">
-              Fome de Motivação, 2026. Estatísticas sobre procrastinação, hábitos e disciplina.{" "}
-              <a className="text-primary hover:underline break-all" href="https://www.fomedemotivacao.com.br/estatisticas-procrastinacao-habitos-disciplina/">
-                https://www.fomedemotivacao.com.br/estatisticas-procrastinacao-habitos-disciplina/
-              </a>
-            </p>
-            <p className="text-white/80 leading-relaxed text-base md:text-lg">
-              Os números pertencem aos estudos citados. Esta página organiza, traduz e mostra os limites. Nenhum número aqui prova um produto. Eles mostram onde o seu dia trava e qual alavanca tem evidência.
-            </p>
-          </section>
+          </div>
         </article>
       </main>
       <SiteFooter />
