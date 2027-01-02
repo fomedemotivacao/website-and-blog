@@ -8,6 +8,7 @@ import { getPost, posts } from "@/data/posts";
 import { postStrengthening } from "@/data/postStrengthening";
 import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
 import { applyPostStructure, postMetaOverrides } from "@/data/postStructure";
+import { postLinks } from "@/data/postLinks";
 import { cleanBlocks } from "@/lib/cleanContent";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
@@ -28,30 +29,15 @@ const BlogPost = () => {
 
   if (!post) return <Navigate to="/blog/" replace />;
 
-  const strategicSlugs = [
-    "o-preco-oculto-da-procrastinacao-o-que-realmente-estamos-evitando",
-    "artigo-sobre-procrastinacao",
-    "a-disciplina-nao-precisa-da-sua-vontade-para-funcionar",
-    "motivacao-sistemas-disciplina",
-    "motivacao-e-efeito-nao-causa-o-que-te-faz-mover-quando-a-vontade-some",
-    "o-fim-da-motivacao-por-que-ela-some-e-o-que-fazer-quando-a-vontade-des",
-    "por-que-mudar-habitos-e-tao-dificil-e-o-que-realmente-faz-a-diferenca",
-    "a-anatomia-da-distracao-por-que-seu-cerebro-prefere-o-caminho-mais-fac",
-    "a-zona-de-conforto-e-o-inimigo-silencioso-da-sua-ambicao",
-    "por-que-o-medo-de-fracassar-nos-paralisa-e-como-mudar-essa-relacao",
-  ];
-  const related = posts
-    .filter((p) => p.slug !== post.slug && !removedPostSlugs.has(p.slug))
-    .map((p) => ({
-      p,
-      score:
-        (p.category === post.category ? 3 : 0) +
-        p.tags.filter((t) => post.tags.includes(t)).length * 2 +
-        (strategicSlugs.includes(p.slug) ? 2 : 0),
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map(({ p }) => p);
+  const related = (postLinks[post.slug] || [])
+    .map((link) => {
+      const target = posts.find((p) => p.slug === link.slug && !removedPostSlugs.has(p.slug));
+      if (target) return { slug: target.slug, title: target.title, category: target.category, image: target.image, anchor: link.anchor, href: `/blog/${target.slug}/` };
+      if (link.slug === "estatisticas-procrastinacao-habitos-disciplina")
+        return { slug: link.slug, title: "Estatísticas sobre procrastinação, hábitos e disciplina", category: "Dados com fonte", image: undefined, anchor: link.anchor, href: `/${link.slug}/` };
+      return null;
+    })
+    .filter((p): p is NonNullable<typeof p> => p !== null);
   const postUrl = `${SITE_URL}/blog/${post.slug}/`;
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);
@@ -248,7 +234,7 @@ const BlogPost = () => {
               {related.map((p) => (
                 <Link
                   key={p.slug}
-                  to={`/blog/${p.slug}/`}
+                  to={p.href}
                   className="group rounded-2xl border border-border bg-card shadow-soft overflow-hidden transition-all hover:-translate-y-1 hover:border-accent/50"
                 >
                   <div className="relative overflow-hidden h-36 bg-gradient-to-br from-accent/10 to-accent/5">
@@ -266,6 +252,7 @@ const BlogPost = () => {
                   <div className="p-6">
                     <span className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">{p.category}</span>
                     <h3 className="font-serif text-xl mt-3 leading-snug">{p.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{p.anchor}.</p>
                   </div>
                 </Link>
               ))}

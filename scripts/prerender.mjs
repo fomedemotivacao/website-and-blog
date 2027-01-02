@@ -18,6 +18,7 @@ const { posts: allPosts } = await loadTs('src/data/posts.ts', '/tmp/posts.mjs');
 const { removedPostSlugs } = await loadTs('src/data/removedPosts.ts', '/tmp/removedPosts.mjs');
 const { postStrengthening } = await loadTs('src/data/postStrengthening.ts', '/tmp/postStrengthening.mjs');
 const { applyPostStructure, postMetaOverrides } = await loadTs('src/data/postStructure.ts', '/tmp/postStructure.mjs');
+const { postLinks } = await loadTs('src/data/postLinks.ts', '/tmp/postLinks.mjs');
 const posts = allPosts.filter((p) => !removedPostSlugs.has(p.slug));
 
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,7 +41,7 @@ for (const p of posts) {
   const meta = postMetaOverrides[p.slug];
   const title = cleanBlockText(meta?.title ?? p.title);
   const desc = cleanBlockText(meta?.description ?? p.description);
-  const body = `<main><article><h1>${esc(title)}</h1><p>${esc(desc)}</p>${blocks.map((c) => c.startsWith('## ') ? `<h2>${esc(c.slice(3))}</h2>` : c.startsWith('# ') ? `<h2>${esc(c.slice(2))}</h2>` : `<p>${esc(c)}</p>`).join('')}<p>Se você sente tudo isso na leitura e trava no dia seguinte, o Manual Do Insight à Ação foi feito para esse ponto exato: 30 dias, um exercício por dia, mesmo sem vontade. Você pode <a href="https://www.fomedemotivacao.com.br/">conhecer com calma aqui</a>.</p></article></main>`;
+  const body = `<main><article><h1>${esc(title)}</h1><p>${esc(desc)}</p>${blocks.map((c) => c.startsWith('## ') ? `<h2>${esc(c.slice(3))}</h2>` : c.startsWith('# ') ? `<h2>${esc(c.slice(2))}</h2>` : `<p>${esc(c)}</p>`).join('')}<p>Se você sente tudo isso na leitura e trava no dia seguinte, o Manual Do Insight à Ação foi feito para esse ponto exato: 30 dias, um exercício por dia, mesmo sem vontade. Você pode <a href="https://www.fomedemotivacao.com.br/">conhecer com calma aqui</a>.</p><nav aria-label="Continue lendo"><h2>Continue lendo</h2><ul>${(postLinks[p.slug] || []).map((l) => `<li><a href="${l.slug === 'estatisticas-procrastinacao-habitos-disciplina' ? `/${l.slug}/` : `/blog/${l.slug}/`}">${esc(l.anchor)}</a></li>`).join('')}</ul></nav></article></main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, url, datePublished: p.date, image: p.image, author: { '@type': 'Organization', name: 'Fome de Motivacao' } };
   const html = page({ title: `${title} | Fome de Motivação`, desc, url, image: p.image, body, jsonld });
   const dir = path.join(dist, 'blog', p.slug);

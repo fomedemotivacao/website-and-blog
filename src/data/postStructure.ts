@@ -59,6 +59,17 @@ export const postMetaOverrides: Record<string, { title?: string; description?: s
   "quando-o-espelho-das-redes-sociais-distorce-quem-somos": {"description": "Você abre o feed e sai menor do que entrou. Entenda por que a comparação nas redes distorce sua autoimagem e como voltar o foco para o seu caminho."},
   "a-arquitetura-invisivel-como-quem-esta-ao-seu-lado-escreve-sua-histori": {"description": "Quem está ao seu lado escreve sua história sem você perceber. Veja como os vínculos moldam seus hábitos, sua identidade e o que você acredita ser possível."},
   "a-paralisia-da-escolha-como-tomar-decisoes-melhores-em-um-mundo-que-na": {"description": "Você tem opções demais e decide de menos. Entenda por que o excesso trava sua escolha e como decidir com clareza, confiança e menos arrependimento."},
+  "o-peso-invisivel-do-depois-por-que-adiamos-o-que-importa-e-o-custo-rea": {"description": "Você adia o que importa e paga com culpa à noite. Entenda por que você deixa para depois, quanto isso custa e qual é o menor passo para sair do adiamento hoje."},
+  "quando-a-motivacao-some-o-que-sustenta-voce-e-a-disciplina": {"description": "Você se empolga num dia e trava no seguinte. Entenda por que a motivação some e como a disciplina sustenta você nos dias sem vontade."},
+  "por-que-mudar-habitos-e-dificil-e-o-que-realmente-funciona": {"description": "Você tenta mudar um hábito e volta ao antigo em poucos dias. Entenda por que mudar hábitos é difícil e o que realmente funciona para você manter o novo caminho."},
+  "foco-e-uma-escolha-que-voce-pode-treinar-mesmo-em-um-mundo-cheio-de-di": {"description": "Sua atenção foge para o celular o dia todo. Aprenda a treinar o foco como uma escolha repetida, mesmo num mundo cheio de distrações feitas para prender você."},
+  "autoconfianca-nao-nasce-do-que-voce-pensa-mas-do-que-voce-faz": {"description": "Você espera se sentir confiante para começar e nunca começa. Entenda por que a autoconfiança nasce do que você faz, e não do que você pensa sobre si."},
+  "o-peso-de-nao-tentar-por-que-o-medo-do-fracasso-paralisa-e-como-mudar-": {"description": "Você não tenta por medo de fracassar e paga o preço de ficar parado. Entenda como o medo paralisa você e como mudar essa relação com um passo pequeno."},
+  "como-se-adaptar-a-mudancas-quando-o-plano-original-para-de-fazer-senti": {"description": "Seu plano parou de fazer sentido e você se sente perdido. Aprenda a se adaptar a mudanças sem abandonar quem você é nem o rumo que escolheu."},
+  "dizer-nao-e-um-ato-de-respeito-proprio-e-nao-de-egoismo": {"description": "Você diz sim por obrigação e depois se ressente em silêncio. Aprenda a dizer não como respeito próprio, sem culpa e sem virar uma pessoa egoísta."},
+  "cuidar-da-mente-com-honestidade-praticas-cotidianas-para-saude-mental": {"description": "Você cuida de todo mundo e esquece de você. Veja práticas cotidianas e honestas para cuidar da sua mente sem promessa milagrosa e sem se consertar."},
+  "a-paralisia-da-escolha-e-o-peso-de-nao-decidir": {"description": "Você abre dez abas, compara tudo e fecha o dia sem escolher nada. Entenda o peso de não decidir e como criar um critério simples para você avançar."},
+  "o-paradoxo-da-escolha-por-que-mais-opcoes-nos-deixam-paralisados-e-com": {"description": "Quanto mais opções você tem, menos você decide. Entenda o paradoxo da escolha e como recuperar sua capacidade de decidir sem arrependimento constante."},
 };
 
 // Aplica subtitulos, converte subtitulo solto em h2 e remove marcador ### embutido.
