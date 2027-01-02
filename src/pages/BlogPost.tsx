@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -10,6 +11,7 @@ import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
 import { applyPostStructure, postMetaOverrides } from "@/data/postStructure";
 import { postLinks } from "@/data/postLinks";
 import { cleanBlocks } from "@/lib/cleanContent";
+import { shortSeoTitle, normalizeDescription } from "@/data/seoMeta";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 
@@ -46,16 +48,26 @@ const BlogPost = () => {
   const rawBblocks = strengthening ? [...strengthening.opening, ...structured, ...strengthening.closing] : structured;
   const meta = postMetaOverrides[post.slug];
   const displayTitle = meta?.title ?? post.title;
-  const displayDescription = meta?.description ?? post.description;
   const blocks = cleanBlocks(rawBblocks);
+  const displayDescription = normalizeDescription(meta?.description ?? post.description, blocks);
+  const midAt = Math.max(4, Math.floor(blocks.length * 0.4));
+  const bridge = (
+    <aside aria-label="Manual Do Insight à Ação" className="rounded-2xl border border-border bg-card p-6">
+      <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
+        Você não precisa de mais motivação para o dia seguinte. Precisa de um passo pequeno marcado antes da vontade sumir: 30 dias, um exercício por dia, mesmo sem vontade.{" "}
+        <a href="https://www.fomedemotivacao.com.br/" className="text-accent font-semibold underline hover:opacity-80 transition-opacity">Ver o caminho de 30 dias</a>.
+      </p>
+    </aside>
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Seo
-        title={`${displayTitle} | Fome de Motivação`}
+        title={shortSeoTitle(displayTitle)}
         description={displayDescription}
         path={`/blog/${post.slug}/`}
         type="article"
+        image={coverImage}
         publishedTime={post.date}
         modifiedTime={effectiveModified}
         keywords={[
@@ -126,9 +138,7 @@ const BlogPost = () => {
               url: `${SITE_URL}/`,
               logo: {
                 "@type": "ImageObject",
-                url: `${SITE_URL}/og-image.jpg`,
-                width: 1200,
-                height: 630,
+                url: `${SITE_URL}/logo-publisher.png`,
               },
             },
             isPartOf: {
@@ -214,17 +224,20 @@ const BlogPost = () => {
           </div>
 
           <div className="max-w-3xl mx-auto px-6 lg:px-12 space-y-6">
-            {blocks.map((block, i) =>
-              block.startsWith("## ") ? (
-                <h2 key={i} className="font-serif text-2xl md:text-3xl text-accent pt-6">{block.replace("## ", "")}</h2>
-              ) : (
-                <p key={i} className="text-base md:text-lg text-foreground/80 leading-relaxed">{block}</p>
-              ),
-            )}
+            {blocks.map((block, i) => (
+              <Fragment key={i}>
+                {i === midAt && bridge}
+                {block.startsWith("## ") ? (
+                  <h2 key={i} className="font-serif text-2xl md:text-3xl text-accent pt-6">{block.replace("## ", "")}</h2>
+                ) : (
+                  <p key={i} className="text-base md:text-lg text-foreground/80 leading-relaxed">{block}</p>
+                )}
+              </Fragment>
+            ))}
           </div>
 
           {strengthening && (<div className="max-w-3xl mx-auto px-6 lg:px-12 mt-8"><p className="text-base leading-7"><a className="underline underline-offset-4" href="https://www.fomedemotivacao.com.br/">Comece pela página inicial</a>. A cena acaba. O dia seguinte fica.</p></div>)}
-          <aside className="max-w-3xl mx-auto px-6 lg:px-12 mt-16" aria-label="Manual Do Insight à Ação"><p className="text-base md:text-lg text-foreground/80 leading-relaxed">Se você sente tudo isso na leitura e trava no dia seguinte, o Manual Do Insight à Ação foi feito para esse ponto exato: 30 dias, um exercício por dia, mesmo sem vontade. Você pode <a href="https://www.fomedemotivacao.com.br/" className="text-accent underline hover:opacity-80 transition-opacity">conhecer com calma aqui</a>.</p></aside>
+          <div className="max-w-3xl mx-auto px-6 lg:px-12 mt-16">{bridge}</div>
         </article>
 
         <nav aria-label="Artigos relacionados" className="py-16 border-t border-border">

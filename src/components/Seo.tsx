@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 const SITE_URL = "https://www.fomedemotivacao.com.br";
 const SITE_NAME = "Fome de Motivação";
 const TWITTER_HANDLE = "@fomedemotivacao";
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/logo-publisher.png`;
 const LOGO_URL = `${SITE_URL}/logo-publisher.png`;
 
 interface SeoProps {
@@ -96,9 +96,6 @@ const Seo = ({
       <meta property="og:locale" content="pt_BR" />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:secure_url" content={ogImage} />
-      <meta property="og:image:type" content="image/jpeg" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={title} />
 
       {/* ── Article ── */}

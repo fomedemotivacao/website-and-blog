@@ -11,7 +11,7 @@ import { removedPostSlugs } from "@/data/removedPosts";
 const posts = allPosts.filter((p) => !removedPostSlugs.has(p.slug));
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
-const CHECKOUT_URL = "https://pay.kiwify.com.br/9h8nNa3";
+const SALES_URL = "https://www.fomedemotivacao.com.br/";
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
@@ -220,11 +220,11 @@ const Blog = () => {
               Pronto para sair da leitura <span className="italic text-accent">e entrar em ação?</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              O Manual do Insight à Ação reúne o método completo — do insight ao próximo passo — por R$&nbsp;19,97.
+              Você não precisa de mais motivação para amanhã. Precisa de um passo pequeno marcado hoje, repetido por 30 dias, mesmo sem vontade.
             </p>
-            <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer">
+            <a href={SALES_URL}>
               <Button className="bg-gradient-cta text-primary-foreground font-bold rounded-full px-10 py-6 text-base shadow-cta hover:opacity-95">
-                Quero meu acesso agora
+                Ver o caminho de 30 dias
               </Button>
             </a>
           </div>
