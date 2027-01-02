@@ -2,6 +2,11 @@
 // Regra da dor: tema e titulo nascem da frase que a pessoa digita no Google
 // quando esta sofrendo o problema. Titulo claro com a dor e promessa honesta
 // de resposta, sem clickbait falso e sem titulo poetico que ninguem busca.
+// Titulo que vence no Google (estudo 02/01/2027): dor/busca nas primeiras
+// palavras, 50 a 60 caracteres como alvo (aceita 40 a 65, barra acima de 70),
+// 6 a 11 palavras, segunda metade com resposta especifica e positiva.
+// Numero, pergunta e ano so quando verdadeiros e entregues no artigo.
+// Sem colchetes, sem palavra de poder vazia, sem repetir a busca.
 // A comparacao e contra TODOS os artigos vivos e seus clusters/pilares,
 // nao so os ultimos 14. Tema em cluster com pilar ou titulo parecido com
 // artigo vivo nao publica: escolhe tema livre ou aborta o dia sem gemeo.
@@ -127,4 +132,34 @@ export function relatedLinks(newTitle, temaObj, livePosts, n = 3) {
   for (const p of scored) { if (picked.length >= n) break; if (!picked.includes(p)) picked.push(p); }
   return picked
     .map(p => ({ slug: p.slug, anchor: 'Se essa dor conversa com voce, leia tambem: ' + p.title }));
+}
+
+// Validacao de titulo para clique honesto no Google. Nao promete CTR:
+// barra o que os dados mostram que o Google reescreve/corta e o que
+// quebra a regra da dor do dono.
+const CLICKBAIT = ['voce nao vai acreditar','segredo revelado','chocante','milagre','nunca mais','para sempre','sem esforco','resultado garantido','o que ninguem te conta'];
+export function validateTitle(title, keyword = '', dor = '') {
+  const t = String(title || '').trim();
+  const reasons = [];
+  if (t.length < 30) reasons.push('curto demais: ' + t.length + ' caracteres');
+  if (t.length > 70) reasons.push('longo demais, Google corta/reescreve: ' + t.length + ' caracteres');
+  const words = t.split(/\s+/).filter(Boolean);
+  if (words.length < 5 || words.length > 12) reasons.push('fora de 5 a 12 palavras: ' + words.length);
+  if (/[\[\]]/.test(t)) reasons.push('colchetes: Google costuma remover/reescrever');
+  const flat = ' ' + slugify(t).replace(/-/g, ' ') + ' ';
+  for (const c of CLICKBAIT) if (flat.includes(c)) reasons.push('clickbait proibido: ' + c);
+  const year = t.match(/\b(20\d{2})\b/);
+  if (year && Number(year[1]) < new Date().getFullYear()) reasons.push('ano velho no titulo: ' + year[1]);
+  const searchWords = titleWords([keyword, dor].filter(Boolean).join(' '));
+  if (searchWords.size) {
+    const titleSet = titleWords(t);
+    const hits = [...searchWords].filter(w => titleSet.has(w)).length;
+    if (hits < Math.min(2, searchWords.size)) reasons.push('sem a dor/busca no titulo');
+    const head = titleWords(words.slice(0, 5).join(' '));
+    if (![...searchWords].some(w => head.has(w))) reasons.push('dor fora das primeiras palavras');
+  }
+  const rawWords = slugify(t).split('-').filter(w => w.length > 2 && !STOP.has(w));
+  const counts = {}; for (const w of rawWords) counts[w] = (counts[w] || 0) + 1;
+  if (Object.values(counts).some(c => c >= 3)) reasons.push('palavra repetida demais no titulo');
+  return { ok: reasons.length === 0, reasons, length: t.length, words: words.length };
 }
