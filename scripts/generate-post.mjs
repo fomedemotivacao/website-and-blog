@@ -19,6 +19,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import https from 'https';
+import { parseRemoved, parseLivePosts, themeBlocked, pickFreeTheme, isTwinTitle, relatedLinks, TEMAS_LIVRES_DOR } from './topic-guard.mjs';
 
 // ─── Modelos de fallback — ATUALIZADO DEZEMBRO 2026 ────────────────────────────
 // Lista verificada em openrouter.ai/models (modelos :free com endpoint ativo)
@@ -355,21 +356,27 @@ console.log(`📊 Posts existentes: ${totalExistingPosts}`);
 console.log(`📝 Novo artigo: #${contadorArtigo} | offerEbook: ${ofereceEbook}`);
 
 const existingSlugs = new Set(slugMatches.map(m => m[1]));
-const recentSlugs=[...existingSlugs].slice(0,40);
-let temaIdx = totalExistingPosts % TEMAS_BANCO.length;
-let temaDefault = TEMAS_BANCO[temaIdx];
-for (let i = 0; i <TEMAS_BANCO.length; i++) {
-  const candidateSlug = slugify(temaDefault.tema);
-  const jaExiste = [...recentSlugs].some(s => s.includes(candidateSlug.split('-')[0]));
-  if (!jaExiste) break;
-  temaIdx = (temaIdx + 1) % TEMAS_BANCO.length;
-  temaDefault = TEMAS_BANCO[temaIdx];
+// Trava anti-gemeo (02/01/2027): compara contra TODOS os vivos e clusters
+// com pilar, nao so recentes. Tema em cluster com pilar nao publica.
+const removedRaw = readFileSync('src/data/removedPosts.ts', 'utf-8');
+const { removedSlugs } = parseRemoved(removedRaw);
+const livePosts = parseLivePosts(postsRaw, removedSlugs);
+console.log('Artigos vivos na trava: ' + livePosts.length);
+let temaDefault = pickFreeTheme([...TEMAS_BANCO, ...TEMAS_LIVRES_DOR], livePosts, totalExistingPosts % TEMAS_BANCO.length);
+if (!temaDefault && !process.env.POST_TEMA && !(process.env.TEMA_INPUT || '').trim()) {
+  console.log('Sem tema livre fora dos clusters com pilar. Encerrando sem publicar gemeo.');
+  process.exit(0);
 }
-
+if (!temaDefault) temaDefault = TEMAS_LIVRES_DOR[0];
 const tema = process.env.POST_TEMA || temaDefault.tema;
 const angulo = process.env.POST_ANGULO || temaDefault.angulo;
 const sensacao = process.env.POST_SENSACAO || temaDefault.sensacao;
 const palavraChave = process.env.POST_PALAVRA_CHAVE || temaDefault.keyword;
+const temaManual = (process.env.TEMA_INPUT || '').trim() || process.env.POST_TEMA;
+if (temaManual) {
+  const trava = themeBlocked({ tema: temaManual, angulo, keyword: palavraChave }, livePosts);
+  if (trava.blocked) { console.log('Tema manual barrado pela trava anti-gemeo: ' + trava.reason + '. Encerrando sem publicar.'); process.exit(0); }
+}
 const modelo = process.env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free';
 
 console.log(`🎯 Tema: ${tema}`);
@@ -387,7 +394,7 @@ const PROMPT_MESTRE = promptMestreMatch[1];
 
 const existingTitles = [...postsRaw.matchAll(/title:\s*"([^"]+)"/g)].map(m => m[1]);
 const existingTitleSlugs = new Set(existingTitles.map(t => slugify(t)));
-const recentTitles = existingTitles.slice(0, 14);// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
+const recentTitles = livePosts.map(p => p.title); // todos os vivos, nao so 14// ─── Busca imagem no Unsplash (em paralelo com chamada da IA) ─────────────────
 
 console.log('🖼️  Buscando imagem no Unsplash...');
 const unsplashPromise = buscarImagemUnsplash(tema);
@@ -415,8 +422,9 @@ Variáveis para este artigo:
 ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 1.300 e 1.700 palavras.
 Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
 Voz: fale com voce, sem travessao no titulo, resumo e texto.
-Completo: 4 subtitulos ##, secao ## Conclusao, frase final com ponto final.
-Nao repita tema igual ou quase igual aos ultimos 14 artigos. Titulos recentes proibidos: ${recentTitles.join(' | ')}
+Completo: 5 subtitulos ## em voz voce, o ultimo ## Conclusao, paragrafos curtos com respiro, frase final com ponto final.
+DOR E TITULO QUE VENCE NO GOOGLE: fique sempre na dor. O titulo nasce da frase que a pessoa digita no Google quando esta sofrendo o problema, claro, com a dor e a promessa honesta de resposta. Sem clickbait falso, sem titulo poetico que ninguem busca. A palavra-chave e a busca real: ${palavraChave}.
+Nao repita tema igual ou quase igual a NENHUM artigo vivo nem a cluster que ja tem pilar. Titulos vivos proibidos: ${recentTitles.join(' | ')}
 Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [140 a 160 caracteres, voz voce, a partir da cena de abertura, sem generico].`;
 
 const messages = [
@@ -455,8 +463,8 @@ while (tentativa < MAX_TENTATIVAS) {
   console.log(palavrasCandidato);
   const titCand=(linhasCandidato.find(l=>l.startsWith('# '))||'').slice(2).trim();
   const slugCand=slugify(titCand);
-  const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=4&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
-  const parecido=slugCand!==slugify(temaEfetivo)&&recentTitles.some(t=>tooSimilar(titCand,t)); const repetido=parecido||slugCand!==slugify(temaEfetivo)&&(existingSlugs.has(slugCand)||existingTitleSlugs.has(slugCand));
+  const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=5&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
+  const gemeo=isTwinTitle(titCand,livePosts,removedSlugs); const repetido=gemeo.twin||existingSlugs.has(slugCand); if(gemeo.twin)console.warn('Gemeo barrado: '+gemeo.reason);
   if(!completo||repetido){console.warn('Rejeitado incompleto ou repetido: '+titCand);continue;}
 
   
@@ -470,8 +478,8 @@ while (tentativa < MAX_TENTATIVAS) {
 }
 
 if (!rawArticle) {
-  console.error('Sem artigo');
-  process.exit(1);
+  console.error('Sem artigo livre e completo. Encerrando sem publicar gemeo.');
+  process.exit(0);
   }
 
   
@@ -527,8 +535,7 @@ const readingTime='7 min';
 
 let slug = slugify(titleLine);
 const postDate = today();
-const regenerando=existingSlugs.has(slugify(temaEfetivo));
-if(regenerando){slug=slugify(temaEfetivo);titleLine=temaEfetivo;}
+const regenerando=false; // trava anti-gemeo: regenerar slug existente nao publica
 let imageUrl;
 let imageCredit = null;
 
@@ -632,6 +639,29 @@ console.log('💾 posts.ts atualizado!');
 // ─── Atualiza sitemap.xml ─────────────────────────────────────────────────────
 
 atualizarSitemap(slug, postDate);
+
+// Interlinkagem do artigo novo: entra em postLinks ligando para vivos
+// relacionados e recebe link de volta de ate 2 deles, sem tocar posts.ts.
+try {
+  const linksPath = 'src/data/postLinks.ts';
+  let linksRaw = readFileSync(linksPath, 'utf-8');
+  const rel = relatedLinks(titleLine, temaDefault, livePosts, 3);
+  if (rel.length && !linksRaw.includes('"' + slug + '":')) {
+    const entry = '  ' + JSON.stringify(slug) + ': ' + JSON.stringify(rel) + ',\n';
+    const closeIdx = linksRaw.lastIndexOf('};');
+    if (closeIdx > -1) linksRaw = linksRaw.slice(0, closeIdx) + entry + linksRaw.slice(closeIdx);
+    for (const r of rel.slice(0, 2)) {
+      const marker = '"' + r.slug + '": [';
+      const idx = linksRaw.indexOf(marker);
+      if (idx > -1 && !linksRaw.slice(idx, idx + 1200).includes('"' + slug + '"')) {
+        const back = '{ slug: ' + JSON.stringify(slug) + ', anchor: ' + JSON.stringify('Se essa dor conversa com voce, leia tambem: ' + titleLine) + ' }, ';
+        linksRaw = linksRaw.slice(0, idx + marker.length) + back + linksRaw.slice(idx + marker.length);
+      }
+    }
+    writeFileSync(linksPath, linksRaw, 'utf-8');
+    console.log('Interlinkagem: ' + slug + ' -> ' + rel.map(r => r.slug).join(', '));
+  }
+} catch (e) { console.warn('Interlinkagem nao aplicada: ' + e.message); }
 
 // ─── Resumo final ─────────────────────────────────────────────────────────────
 
