@@ -19,7 +19,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import https from 'https';
-import { parseRemoved, parseLivePosts, themeBlocked, pickFreeTheme, isTwinTitle, relatedLinks, validateTitle, TEMAS_LIVRES_DOR } from './topic-guard.mjs';
+import { parseRemoved, parseLivePosts, themeBlocked, pickFreeTheme, isTwinTitle, relatedLinks, validateTitle, validateLength, MIN_PALAVRAS_ARTIGO, TEMAS_LIVRES_DOR } from './topic-guard.mjs';
 
 // ─── Modelos de fallback — ATUALIZADO DEZEMBRO 2026 ────────────────────────────
 // Lista verificada em openrouter.ai/models (modelos :free com endpoint ativo)
@@ -109,7 +109,7 @@ async function callOpenRouterWithFallback(messages, primaryModel) {
     const response = await callOpenRouter({
       model,
       messages,
-      max_tokens: 8000,
+      max_tokens: 10000,
       temperature: 0.85,
     });
 
@@ -420,10 +420,10 @@ Variáveis para este artigo:
 - contador_artigo: ${contadorArtigo}
 - oferecer_ebook: ${ofereceEbook}
 
-ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 1.300 e 1.700 palavras.
+ATENÇÃO: O artigo deve ter NO MÍNIMO 2.500 PALAVRAS de corpo real, preferencialmente entre 2.600 e 3.200. Sem encher linguiça: profundidade na dor, cenas concretas, subtópicos, exemplos, passos práticos, objeções respondidas e conclusão. Candidato abaixo de 2.500 é rejeitado e regenerado, nunca publicado.
 Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
 Voz: fale com voce, sem travessao no titulo, resumo e texto.
-Completo: 5 subtitulos ## em voz voce, o ultimo ## Conclusao, paragrafos curtos com respiro, frase final com ponto final.
+Completo: 7 a 9 subtitulos ## em voz voce conforme o tamanho, o ultimo ## Conclusao, paragrafos curtos com respiro, frase final com ponto final. Estrutura de profundidade: cena da dor, por que acontece, o custo de continuar, o que nao funciona, passos praticos um a um, exemplo concreto, objecoes, o que fazer hoje, conclusao.
 DOR E TITULO QUE VENCE NO GOOGLE: fique sempre na dor. O titulo nasce da frase que a pessoa digita no Google quando esta sofrendo o problema, claro, com a dor e a promessa honesta de resposta. Sem clickbait falso, sem titulo poetico que ninguem busca. A palavra-chave e a busca real: ${palavraChave}. Titulo sugerido pela dor, use ou melhore sem perder a busca nem passar de 65 caracteres: ${tituloSugerido}.
 REGRAS DO TITULO: 50 a 60 caracteres como alvo, nunca acima de 65, de 6 a 11 palavras. A dor/busca abre o titulo, nas primeiras 5 palavras, na ordem que a pessoa digita. Segunda metade: resposta especifica e positiva que o artigo entrega de verdade. Formatos permitidos: "Dor literal: como resolver sem piorar", "Como sair da dor sem promessa falsa", "Por que a dor acontece e o que fazer hoje", numero verdadeiro de erros/passos que o artigo lista um a um. Pergunta so se a busca for pergunta. Ano so se o conteudo for atual de verdade. Sem colchetes, sem marca no titulo, sem repetir palavra, sem "segredo", "milagre", "nunca mais", "voce nao vai acreditar". Exemplo bom: "Tenho vergonha de pedir ajuda: como pedir sem se diminuir". Exemplo proibido: "O caminho silencioso para uma vida mais leve".
 Nao repita tema igual ou quase igual a NENHUM artigo vivo nem a cluster que ja tem pilar. Titulos vivos proibidos: ${recentTitles.join(' | ')}
@@ -434,10 +434,10 @@ const messages = [
   { role: 'user', content: userPrompt },
 ];
 
-// ─── Loop de geração: até 15 tentativas para obter texto com ≥ 1.200 palavras ──
+// ─── Loop de geração: até 15 tentativas para obter texto com ≥ 2.500 palavras ──
 
 const MAX_TENTATIVAS = 15;
-const MIN_PALAVRAS = 1200;
+const MIN_PALAVRAS = MIN_PALAVRAS_ARTIGO; // 2500, ordem do dono 02/01/2027
 
 
 let rawArticle = null;
@@ -465,10 +465,11 @@ while (tentativa < MAX_TENTATIVAS) {
   console.log(palavrasCandidato);
   const titCand=(linhasCandidato.find(l=>l.startsWith('# '))||'').slice(2).trim();
   const slugCand=slugify(titCand);
-  const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=5&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
+  const completo=aiResponse.choices?.[0]?.finish_reason!=='length'&&/[.!?]$/.test(candidato.trim())&&(candidato.match(/^## /gm)||[]).length>=7&&/conclus/i.test(candidato)&&!/—|–/.test(candidato);
   const gemeo=isTwinTitle(titCand,livePosts,removedSlugs); const repetido=gemeo.twin||existingSlugs.has(slugCand); if(gemeo.twin)console.warn('Gemeo barrado: '+gemeo.reason);
   const tituloOk=validateTitle(titCand,palavraChave,tema); if(!tituloOk.ok)console.warn('Titulo barrado: '+tituloOk.reasons.join('; '));
-  if(!completo||repetido||!tituloOk.ok){console.warn('Rejeitado incompleto, repetido ou titulo fraco: '+titCand);continue;}
+  const tamanhoOk=validateLength(candidato); if(!tamanhoOk.ok)console.warn('Curto barrado: '+tamanhoOk.reasons.join('; '));
+  if(!completo||repetido||!tituloOk.ok||!tamanhoOk.ok){console.warn('Rejeitado incompleto, repetido, titulo fraco ou abaixo de 2500 palavras: '+titCand);continue;}
 
   
   if (palavrasCandidato >= MIN_PALAVRAS) {
@@ -481,7 +482,7 @@ while (tentativa < MAX_TENTATIVAS) {
 }
 
 if (!rawArticle) {
-  console.error('Sem artigo livre e completo. Encerrando sem publicar gemeo.');
+  console.error('Sem artigo livre, completo e com 2500+ palavras. Encerrando sem publicar gemeo nem curto.');
   process.exit(0);
   }
 

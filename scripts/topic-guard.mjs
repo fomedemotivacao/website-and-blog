@@ -313,3 +313,20 @@ export function validateTitle(title, keyword = '', dor = '') {
   if (Object.values(counts).some(c => c >= 3)) reasons.push('palavra repetida demais no titulo');
   return { ok: reasons.length === 0, reasons, length: t.length, words: words.length };
 }
+
+// Minimo de palavras do corpo (ordem do dono 02/01/2027): artigo novo
+// abaixo de 2500 palavras de corpo real e rejeitado e regenerado,
+// igual a gemeo e titulo fraco. Nunca publicar abaixo nem truncado.
+export const MIN_PALAVRAS_ARTIGO = 2500;
+export function countBodyWords(article) {
+  const body = String(article || '')
+    .split('\n')
+    .filter(l => !l.startsWith('# ') && !l.startsWith('RESUMO:') && l.trim() !== '')
+    .join(' ')
+    .replace(/^##\s+/gm, '');
+  return body.split(/\s+/).filter(Boolean).length;
+}
+export function validateLength(article, min = MIN_PALAVRAS_ARTIGO) {
+  const words = countBodyWords(article);
+  return { ok: words >= min, words, min, reasons: words >= min ? [] : ['corpo com ' + words + ' palavras, minimo ' + min] };
+}

@@ -149,9 +149,9 @@ O conteúdo deve ser motivacional porque é verdadeiro e útil, não porque exag
 
 ## ESTRUTURA EDITORIAL
 
-Cada artigo deve possuir NO MÍNIMO 1.220 PALAVRAS.
+Cada artigo deve possuir NO MÍNIMO 2.500 PALAVRAS de corpo real.
 
-Preferencialmente, produza entre 1.300 e 1.700 palavras quando o tema permitir profundidade.
+Preferencialmente, produza entre 2.600 e 3.200 palavras, com profundidade na dor: cenas concretas, subtópicos, exemplos, passos práticos, objeções respondidas e conclusão. Estruture com 7 a 9 subtítulos em voz você, o último de conclusão, parágrafos curtos com respiro.
 
 Nunca reduza artificialmente o conteúdo apenas para atingir o número mínimo de palavras.
 
@@ -405,7 +405,7 @@ Antes de finalizar o artigo, verifique silenciosamente:
 8. A reflexão é genuína?
 9. Existe alguma promessa exagerada?
 10. Estou tentando vender alguma coisa de maneira forçada?
-11. O artigo possui pelo menos 1.220 palavras?
+11. O artigo possui pelo menos 2.500 palavras de corpo real, sem encher linguiça?
 12. O conteúdo continua valioso mesmo sem o ebook?
 13. O título representa honestamente o conteúdo?
 14. O texto ajuda o leitor de alguma maneira concreta?

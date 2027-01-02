@@ -1,6 +1,6 @@
 // Teste seco da trava anti-gemeo: nao gera nem publica artigo.
 import { readFileSync } from 'fs';
-import { parseRemoved, parseLivePosts, themeBlocked, pickFreeTheme, isTwinTitle, relatedLinks, TEMAS_LIVRES_DOR, validateTitle } from './topic-guard.mjs';
+import { parseRemoved, parseLivePosts, themeBlocked, pickFreeTheme, isTwinTitle, relatedLinks, TEMAS_LIVRES_DOR, validateTitle, validateLength, countBodyWords, MIN_PALAVRAS_ARTIGO } from './topic-guard.mjs';
 const postsRaw = readFileSync('src/data/posts.ts', 'utf-8');
 const removedRaw = readFileSync('src/data/removedPosts.ts', 'utf-8');
 const { removedSlugs } = parseRemoved(removedRaw);
@@ -28,5 +28,12 @@ check('titulo longo demais barrado', !validateTitle('A arquitetura invisivel de 
 check('titulo sem a dor barrado', !validateTitle('O caminho silencioso para uma vida mais leve e cheia de sentido', 'tenho vergonha de pedir ajuda').ok);
 check('clickbait barrado', !validateTitle('Vergonha de pedir ajuda: o segredo revelado que muda tudo', 'vergonha de pedir ajuda').ok);
 check('colchete barrado', !validateTitle('Estudo e esqueco tudo [guia completo para lembrar mais]', 'estudo e esqueco tudo').ok);
+const curto = '# Titulo\nRESUMO: x\n' + 'palavra '.repeat(1900);
+const longo = '# Titulo\nRESUMO: x\n' + 'palavra '.repeat(2600);
+check('minimo de palavras e 2500', MIN_PALAVRAS_ARTIGO === 2500);
+check('texto curto de 1900 barrado', !validateLength(curto).ok && countBodyWords(curto) === 1900);
+check('texto com 2600 passa', validateLength(longo).ok && countBodyWords(longo) === 2600);
+check('exatamente 2500 passa', validateLength('# T\n' + 'palavra '.repeat(2500)).ok);
+check('2499 barrado', !validateLength('# T\n' + 'palavra '.repeat(2499)).ok);
 if (fail) { console.error(fail + ' testes falharam'); process.exit(1); }
 console.log('Trava anti-gemeo aprovada no teste seco. Nenhum artigo gerado.');
