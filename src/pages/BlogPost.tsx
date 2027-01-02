@@ -7,6 +7,7 @@ import Seo from "@/components/Seo";
 import { getPost, posts } from "@/data/posts";
 import { postStrengthening } from "@/data/postStrengthening";
 import { removedPostRedirects, removedPostSlugs } from "@/data/removedPosts";
+import { applyPostStructure, postMetaOverrides } from "@/data/postStructure";
 import { cleanBlocks } from "@/lib/cleanContent";
 
 const SITE_URL = "https://www.fomedemotivacao.com.br";
@@ -55,14 +56,18 @@ const BlogPost = () => {
   const effectiveModified = post.modifiedDate ?? post.date;
   const coverImage = resolveCover(post.slug, post.image);
   const strengthening = (postStrengthening as Record<string, { opening: readonly string[]; closing: readonly string[] } | undefined>)[post.slug];
-  const rawBblocks = strengthening ? [...strengthening.opening, ...post.content, ...strengthening.closing] : post.content;
+  const structured = applyPostStructure(post.slug, post.content);
+  const rawBblocks = strengthening ? [...strengthening.opening, ...structured, ...strengthening.closing] : structured;
+  const meta = postMetaOverrides[post.slug];
+  const displayTitle = meta?.title ?? post.title;
+  const displayDescription = meta?.description ?? post.description;
   const blocks = cleanBlocks(rawBblocks);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Seo
-        title={`${post.title} | Fome de Motivação`}
-        description={post.description}
+        title={`${displayTitle} | Fome de Motivação`}
+        description={displayDescription}
         path={`/blog/${post.slug}/`}
         type="article"
         publishedTime={post.date}
@@ -96,7 +101,7 @@ const BlogPost = () => {
               {
                 "@type": "ListItem",
                 position: 3,
-                name: post.title,
+                name: displayTitle,
                 item: postUrl,
               },
             ],
@@ -105,8 +110,8 @@ const BlogPost = () => {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             "@id": postUrl,
-            headline: post.title,
-            description: post.description,
+            headline: displayTitle,
+            description: displayDescription,
             datePublished: post.date,
             dateModified: effectiveModified,
             inLanguage: "pt-BR",
@@ -156,7 +161,7 @@ const BlogPost = () => {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar para o blog
             </Link>
             <span className="block text-xs uppercase tracking-[0.25em] text-accent font-semibold mb-4">{post.category}</span>
-            <h1 className="font-serif text-4xl md:text-5xl leading-[1.1] text-balance mb-6">{post.title}</h1>
+            <h1 className="font-serif text-4xl md:text-5xl leading-[1.1] text-balance mb-6">{displayTitle}</h1>
             <div className="flex flex-wrap items-center gap-5 text-xs text-foreground/50">
               <time dateTime={post.date} className="inline-flex items-center gap-1.5">
                 <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />{formatDate(post.date)}
