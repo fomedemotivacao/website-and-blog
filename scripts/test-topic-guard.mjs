@@ -15,6 +15,10 @@ check('titulo de removido barrado', isTwinTitle('A armadilha da escolha infinita
 const livre = pickFreeTheme(TEMAS_LIVRES_DOR, live, 0);
 console.log('tema livre escolhido:', livre && livre.tema);
 check('existe tema livre pela dor', !!livre);
+console.log('temas livres pela dor na fila:', TEMAS_LIVRES_DOR.length);
+check('fila de temas pela dor com meses de margem', TEMAS_LIVRES_DOR.length >= 150);
+check('nenhum tema da fila barrado contra vivos', TEMAS_LIVRES_DOR.every(t => !themeBlocked(t, live).blocked));
+check('todo tema da fila tem titulo e keyword validos', TEMAS_LIVRES_DOR.every(t => t.titulo && t.keyword && validateTitle(t.titulo, t.keyword, t.dor).ok));
 check('titulo livre pela dor passa', !isTwinTitle('Tenho vergonha de pedir ajuda: por que você tenta resolver tudo sozinho', live, removedSlugs).twin);
 const links = relatedLinks('Tenho vergonha de pedir ajuda', livre, live, 3);
 console.log('links relacionados vivos:', links.map(l => l.slug).join(', '));

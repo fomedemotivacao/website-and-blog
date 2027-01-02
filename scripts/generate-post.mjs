@@ -372,6 +372,7 @@ const tema = process.env.POST_TEMA || temaDefault.tema;
 const angulo = process.env.POST_ANGULO || temaDefault.angulo;
 const sensacao = process.env.POST_SENSACAO || temaDefault.sensacao;
 const palavraChave = process.env.POST_PALAVRA_CHAVE || temaDefault.keyword;
+const tituloSugerido = temaDefault.titulo || '';
 const temaManual = (process.env.TEMA_INPUT || '').trim() || process.env.POST_TEMA;
 if (temaManual) {
   const trava = themeBlocked({ tema: temaManual, angulo, keyword: palavraChave }, livePosts);
@@ -423,7 +424,7 @@ ATENÇÃO: O artigo deve ter NO MÍNIMO 1.200 PALAVRAS. Preferencialmente entre 
 Tema manual obrigatorio: siga tema_desc e ignore angulo e sensacao se conflitarem.
 Voz: fale com voce, sem travessao no titulo, resumo e texto.
 Completo: 5 subtitulos ## em voz voce, o ultimo ## Conclusao, paragrafos curtos com respiro, frase final com ponto final.
-DOR E TITULO QUE VENCE NO GOOGLE: fique sempre na dor. O titulo nasce da frase que a pessoa digita no Google quando esta sofrendo o problema, claro, com a dor e a promessa honesta de resposta. Sem clickbait falso, sem titulo poetico que ninguem busca. A palavra-chave e a busca real: ${palavraChave}.
+DOR E TITULO QUE VENCE NO GOOGLE: fique sempre na dor. O titulo nasce da frase que a pessoa digita no Google quando esta sofrendo o problema, claro, com a dor e a promessa honesta de resposta. Sem clickbait falso, sem titulo poetico que ninguem busca. A palavra-chave e a busca real: ${palavraChave}. Titulo sugerido pela dor, use ou melhore sem perder a busca nem passar de 65 caracteres: ${tituloSugerido}.
 REGRAS DO TITULO: 50 a 60 caracteres como alvo, nunca acima de 65, de 6 a 11 palavras. A dor/busca abre o titulo, nas primeiras 5 palavras, na ordem que a pessoa digita. Segunda metade: resposta especifica e positiva que o artigo entrega de verdade. Formatos permitidos: "Dor literal: como resolver sem piorar", "Como sair da dor sem promessa falsa", "Por que a dor acontece e o que fazer hoje", numero verdadeiro de erros/passos que o artigo lista um a um. Pergunta so se a busca for pergunta. Ano so se o conteudo for atual de verdade. Sem colchetes, sem marca no titulo, sem repetir palavra, sem "segredo", "milagre", "nunca mais", "voce nao vai acreditar". Exemplo bom: "Tenho vergonha de pedir ajuda: como pedir sem se diminuir". Exemplo proibido: "O caminho silencioso para uma vida mais leve".
 Nao repita tema igual ou quase igual a NENHUM artigo vivo nem a cluster que ja tem pilar. Titulos vivos proibidos: ${recentTitles.join(' | ')}
 Responda APENAS com o artigo. Primeira linha: # Título do Artigo. Segunda linha: RESUMO: [140 a 160 caracteres, voz voce, a partir da cena de abertura, sem generico].`;
