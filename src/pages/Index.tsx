@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown, X, Brain, Compass, Target, Zap, Repeat, Sparkles, BookOpen, Map, Rocket, Lock, Clock, ShieldCheck, Flame, Play } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, X, Zap, BookOpen, Lock, ShieldCheck, Flame, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SiteHeader from "@/components/SiteHeader";
@@ -140,7 +140,7 @@ const Index = () => {
                 Você chorou na cena. Prometeu mudar. <span className="italic text-accent">E hoje travou de novo.</span>
               </h1>
               <p className="text-lg md:text-xl text-foreground/75 mb-8 leading-relaxed max-w-xl">
-                O problema nunca foi sentir pouco. Você sente. O que falta é um passo pequeno para o dia comum, quando não tem cena, não tem música e ninguém está olhando. É isso que eu construí: um caminho de 30 dias para parar de travar depois de sentir tudo, um dia pequeno de cada vez.
+                O problema nunca foi sentir pouco. Você sente. O que falta é um passo pequeno para o dia comum, quando não tem cena, não tem música e ninguém está olhando. É isso que você recebe: um caminho de 30 dias para parar de travar depois de sentir tudo, um dia pequeno de cada vez.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-6">
@@ -175,15 +175,73 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ============ PRÉVIA POR DENTRO ============ */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="max-w-5xl mx-auto px-6 lg:px-12">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-center max-w-3xl mx-auto">
+            Olha como ele é por dentro, nas páginas reais.
+          </h2>
+          <p className="mt-6 text-center font-serif italic text-accent text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">Não acredite em promessa. Olhe o Dia 1 e decida se cabe no seu dia comum.</p><div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 mt-14">
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaSumario}
+                alt="Sumário do Manual Do Insight à Ação"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                O caminho inteiro, sem mistério. Você sabe onde está e qual é o próximo passo.
+              </figcaption>
+            </figure>
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaPagina41}
+                alt="Página 41 do Manual: Quando a vontade não aparece"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                Um dia, um exercício. Pequeno o bastante para fazer hoje.
+              </figcaption>
+            </figure>
+            <figure className="max-w-sm mx-auto w-full md:max-w-none">
+              <img
+                src={previaPlannerDia1}
+                alt="Página Dia 01 do Planner 30 Dias"
+                width={534}
+                height={804}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
+              />
+              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
+                O Planner registra o dia feito. Não a intenção, o feito.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+          <div className="mt-14 p-8 md:p-10 rounded-3xl bg-gradient-cream border border-border text-left max-w-3xl mx-auto">
+            <h3 className="font-serif text-3xl md:text-4xl mb-4">Seu primeiro passo, sem mistério</h3>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-6">No Dia 01 do Planner, você escreve sua frase de propósito, escolhe as 3 prioridades do dia e define um único micro-passo para hoje. À noite, marca os hábitos feitos, anota sua vitória do dia e um ajuste para amanhã. É a página que você acabou de ver, preenchida por você, num dia comum.</p>
+            <p className="text-lg text-muted-foreground leading-relaxed">E quando a vontade não aparece, o Manual mostra o ajuste prático: quem quer ler à noite prepara duas páginas na mesa antes, em vez de deixar a escolha do livro para o fim de um dia cansativo. Pequeno, concreto, feito.</p>
+          </div>
+      </section>
+
       {/* ============ VÍDEO DE VENDAS ============ */}
       <section id="video" className="py-24 md:py-32 bg-background">
         <div className="max-w-5xl mx-auto px-6 lg:px-12 text-center">
-          <SectionLabel>Confissão do autor</SectionLabel>
+          <SectionLabel>Você conhece esse dia</SectionLabel>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-6">
-            Eu já desisti cem vezes. <span className="italic text-accent">Não é força de expressão.</span>
+            Você já desistiu cem vezes. <span className="italic text-accent">Não é força de expressão.</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12">
-            Eu sou o Lisomar, o Fome de Motivação. Antes de falar de disciplina para qualquer pessoa, eu negociei comigo mesmo em todas as manhãs que consigo lembrar. Comecei e parei. Prometi e quebrei a promessa no mesmo dia. O que mudou não foi um vídeo que me emocionou mais forte. Foi trocar a promessa grande por um dia pequeno, feito mesmo sem vontade, e registrar esse dia para não depender da memória nem do humor. Foi esse caminho que eu escrevi. Não para quem já é disciplinado. Para quem sente tudo e trava igual a mim.
+            Você negociou consigo mesmo em mais manhãs do que consegue lembrar. Começou e parou. Prometeu e quebrou a promessa no mesmo dia. O que muda esse roteiro não é um vídeo que emociona mais forte. É trocar a promessa grande por um dia pequeno, feito mesmo sem vontade, e registrar esse dia para não depender da memória nem do humor. Foi esse caminho que o Fome de Motivação escreveu para você. Não para quem já é disciplinado. Para quem sente tudo e trava.
           </p>
           <div className="relative w-full overflow-hidden rounded-3xl border border-border shadow-elegant bg-card" style={{ aspectRatio: "16 / 9" }}>
             {videoLoaded ? (
@@ -221,20 +279,6 @@ const Index = () => {
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
             Você conhece esse roteiro. À noite, uma cena te atravessa. Um pai falando com o filho. Uma mãe se despedindo. Um homem que não desistiu. Você salva o vídeo, promete que amanhã vai ser diferente e dorme com o peito cheio. Amanhã chega sem trilha sonora. Chega com conta, cansaço e a mesma negociação de sempre: depois eu começo. A emoção fez a parte dela. Quem não tinha um passo era você. Não é falta de caráter. É falta de um dia pequeno o bastante para cumprir quando a vontade não aparece.
           </p>
-          <div className="grid md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
-            {[
-              "À noite, uma cena te atravessa.",
-              "Você salva o vídeo e promete que amanhã vai ser diferente.",
-              "Amanhã chega sem trilha sonora.",
-              "Chega com conta, cansaço e a mesma negociação de sempre.",
-              "Não é falta de caráter.",
-            ].map((t) => (
-              <div key={t} className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
-                <X className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
-                <p className="text-foreground/85">{t}</p>
-              </div>
-            ))}
-          </div>
           <p className="mt-12 text-xl md:text-2xl font-serif italic text-accent text-balance">
             É falta de um dia pequeno o bastante para cumprir quando a vontade não aparece.
           </p>
@@ -266,92 +310,6 @@ const Index = () => {
               </div>
             ))}
           </div>
-
-          <div className="p-8 md:p-10 rounded-3xl bg-gradient-cream border border-border">
-            <h3 className="font-serif text-3xl md:text-4xl mb-8 text-center">A sequência começa a pesar a seu favor.</h3>
-            <ol className="space-y-5 max-w-2xl mx-auto">
-              {[
-                "Você não precisa virar outra pessoa em 30 dias.",
-                "Um exercício por dia, pequeno o bastante para fazer hoje.",
-                "Sério o bastante para mudar o rumo.",
-                "Fez, marca no Planner.",
-                "Falhou um dia, retoma no seguinte sem recomeçar do zero e sem se punir.",
-              ].map((t, i) => (
-                <li key={t} className="flex items-start gap-4">
-                  <span className="font-serif text-2xl text-accent flex-shrink-0">{i + 1}</span>
-                  <p className="text-foreground/85 leading-relaxed pt-1">{t}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-center text-muted-foreground">Precisa de 30 dias em que a negociação perdeu.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ COMO FUNCIONA ============ */}
-      <section className="py-24 md:py-32 bg-background relative overflow-hidden">
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-terracotta/15 blur-[100px] rounded-full" />
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <SectionLabel>Dia 1 Pequeno</SectionLabel>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance max-w-3xl mx-auto">
-              Um dia pequeno de cada vez.
-              <span className="block text-accent mt-2">Dia 1 Pequeno.</span>
-            </h2>
-            <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-balance">
-              Nos dois casos, saiu do lugar onde a emoção sozinha te deixava. Você não precisa virar outra pessoa em 30 dias. Precisa de um passo pequeno para o dia comum, quando não tem cena, não tem música e ninguém está olhando.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Brain, t: "Um exercício por dia", d: "Pequeno o bastante para fazer hoje, sério o bastante para mudar o rumo." },
-              { icon: Compass, t: "Fez, marca no Planner", d: "O Planner registra o dia feito. Não a intenção, o feito." },
-              { icon: Map, t: "Falhou, retoma", d: "Retoma no dia seguinte sem recomeçar do zero e sem se punir." },
-              { icon: Flame, t: "Amanhã é outro dia 1", d: "Em 30 dias, você tem 30 marcas de dias feitos, ou sabe exatamente onde trava." },
-            ].map(({ icon: Icon, t, d }) => (
-              <div key={t} className="bg-card rounded-2xl p-7 shadow-soft border border-border hover:shadow-elegant transition-all duration-500 hover:-translate-y-1">
-                <div className="w-12 h-12 rounded-xl bg-primary/15 flex items-center justify-center mb-5">
-                  <Icon className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="font-serif text-2xl mb-2 text-foreground">{t}</h3>
-                <p className="text-muted-foreground leading-relaxed">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ O QUE MUDA EM 30 DIAS ============ */}
-      <section id="beneficios" className="py-24 md:py-32 bg-gradient-cream">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <SectionLabel>Você conhece esse roteiro</SectionLabel>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight">
-              Para quem sente tudo <span className="italic text-accent">e trava igual a mim.</span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { icon: Sparkles, t: "Eu já desisti cem vezes", d: "Eu negociei comigo mesmo em todas as manhãs que consigo lembrar." },
-              { icon: Compass, t: "Não é força de expressão", d: "Comecei e parei. Prometi e quebrei a promessa no mesmo dia." },
-              { icon: Target, t: "O que mudou", d: "Foi trocar a promessa grande por um dia pequeno, feito mesmo sem vontade." },
-              { icon: Zap, t: "Registrar o dia", d: "Para não depender da memória nem do humor." },
-              { icon: Repeat, t: "Sem se punir", d: "Falhou um dia, retoma no seguinte sem recomeçar do zero." },
-              { icon: Rocket, t: "Foi esse caminho que eu escrevi", d: "Não para quem já é disciplinado. Para quem sente tudo e trava igual a mim." },
-            ].map(({ icon: Icon, t, d }) => (
-              <div key={t} className="group p-7 rounded-2xl border border-border hover:border-accent/50 bg-card hover:bg-card/80 transition-all duration-500">
-                <Icon className="h-8 w-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="font-serif text-2xl text-foreground mb-2">{t}</h3>
-                <p className="text-muted-foreground leading-relaxed">{d}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-14">
-            <CTAButton>Quero começar o Dia 1 por R$ 19,97</CTAButton>
-          </div>
         </div>
       </section>
 
@@ -381,31 +339,6 @@ const Index = () => {
                   <h3 className="font-serif text-2xl mb-2 text-foreground">{t}</h3>
                   <p className="text-foreground/70 leading-relaxed">{d}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ PLANNER ============ */}
-      <section id="depoimentos" className="py-24 md:py-32 bg-background">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-          <SectionLabel>O Planner registra o feito</SectionLabel>
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-balance max-w-3xl mx-auto leading-tight mb-8">
-            Não a intenção. <span className="italic text-accent">O feito.</span>
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
-            Se você já desistiu de si mesmo mais vezes do que consegue contar, o problema nunca foi falta de vontade. Foi falta de um dia pequeno o bastante para cumprir. O Planner 30 Dias de Ação vai junto para marcar cada dia feito e enxergar a sequência.
-          </p>
-          <div className="grid md:grid-cols-3 gap-4 text-left">
-            {[
-              "Marcar cada dia feito",
-              "Registrar o dia feito, não a intenção",
-              "Enxergar a sequência",
-            ].map((t) => (
-              <div key={t} className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
-                <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
-                <p className="text-foreground/85">{t}</p>
               </div>
             ))}
           </div>
@@ -467,10 +400,10 @@ const Index = () => {
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <SectionLabel>Prova honesta</SectionLabel>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-balance mb-8">
-            Não vou te mostrar depoimento <span className="italic text-accent">que eu não tenho.</span>
+            Sem depoimento inventado. <span className="italic text-accent">Só o material real.</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance mb-12">
-            Eu poderia encher esta página de frases bonitas com nome inventado. Não vou. O que eu tenho para te mostrar é o produto por dentro, o caminho dos 30 dias e a garantia de 7 dias para você abrir, fazer o Dia 1 e decidir com o material na mão.
+            Você não vai encontrar frases bonitas com nome inventado nesta página. O que você tem para olhar é o produto por dentro, nas páginas reais logo no começo, o caminho dos 30 dias e a garantia de 7 dias para abrir, fazer o Dia 1 e decidir com o material na mão.
           </p>
           <div className="grid md:grid-cols-3 gap-4 text-left mb-12">
             {[
@@ -484,8 +417,7 @@ const Index = () => {
               </div>
             ))}
           </div>
-          <p className="text-xl font-serif italic text-accent text-balance">Não vou encher esta página de frases bonitas com nome inventado.</p>
-        </div>
+                  </div>
       </section>
 
       {/* ============ PROVA CIENTÍFICA ============ */}
@@ -502,64 +434,11 @@ const Index = () => {
               Registrar também importa. Uma meta-análise de 138 estudos, com 19.951 pessoas, achou que acompanhar o próprio progresso aumentou o alcance da meta. É para isso que o Planner de 30 Dias vai junto: você marca o exercício cumprido e enxerga a sequência, em vez de confiar na memória.
             </p>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10">
-              E eu não vou te prometer hábito formado em 30 dias. Num estudo com 96 voluntários repetindo um comportamento todos os dias no mesmo contexto, a mediana estimada para a ação ficar quase automática foi de 66 dias, com variação de 18 a 254 dias. Perder uma oportunidade não desfez o processo. Os 30 dias do Manual são o começo: um exercício por dia, registro no planner e retomada no dia seguinte quando falhar.
+              E sem promessa de hábito formado em 30 dias. Num estudo com 96 voluntários repetindo um comportamento todos os dias no mesmo contexto, a mediana estimada para a ação ficar quase automática foi de 66 dias, com variação de 18 a 254 dias. Perder uma oportunidade não desfez o processo. Os 30 dias do Manual são o começo: um exercício por dia, registro no planner e retomada no dia seguinte quando falhar.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Fontes: Webb e Sheeran, 2006. Harkin e outros, 2016. Lally e outros, 2010.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ PRÉVIA POR DENTRO ============ */}
-      <section className="pt-24 md:pt-32 bg-background">
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-center max-w-3xl mx-auto">
-            Olha como ele é por dentro, nas páginas reais.
-          </h2>
-          <p className="mt-6 text-center font-serif italic text-accent text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">Não acredite em mim. Olhe o Dia 1 e decida se cabe no seu dia comum.</p><div className="grid md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 mt-14">
-            <figure className="max-w-sm mx-auto w-full md:max-w-none">
-              <img
-                src={previaSumario}
-                alt="Sumário do Manual Do Insight à Ação"
-                width={534}
-                height={804}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
-              />
-              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
-                O caminho inteiro, sem mistério. Você sabe onde está e qual é o próximo passo.
-              </figcaption>
-            </figure>
-            <figure className="max-w-sm mx-auto w-full md:max-w-none">
-              <img
-                src={previaPagina41}
-                alt="Página 41 do Manual: Quando a vontade não aparece"
-                width={534}
-                height={804}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
-              />
-              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
-                Um dia, um exercício. Pequeno o bastante para fazer hoje.
-              </figcaption>
-            </figure>
-            <figure className="max-w-sm mx-auto w-full md:max-w-none">
-              <img
-                src={previaPlannerDia1}
-                alt="Página Dia 01 do Planner 30 Dias"
-                width={534}
-                height={804}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-2xl border border-border/60 shadow-sm"
-              />
-              <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">
-                O Planner registra o dia feito. Não a intenção, o feito.
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -593,7 +472,6 @@ const Index = () => {
                     "Acesso imediato depois do pagamento na Kiwify",
                     "Garantia de 7 dias: abriu, fez o Dia 1 e não era para você, pede o reembolso",
                     "A solução é o dia feito. O ebook e o Planner vão juntos, como veículo",
-                    "Garantia de 7 dias para abrir, fazer o Dia 1 e decidir com o material na mão",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-3 text-foreground/90">
                       <Check className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" /> {t}
@@ -636,11 +514,12 @@ const Index = () => {
               { q: "Isso é só mais um ebook de motivação?", a: "Não. Motivação é o que a cena já te deu de graça. Aqui não tem frase para te emocionar. Tem um exercício pequeno por dia e um planner para registrar o dia feito." },
               { q: "E se eu falhar no meio dos 30 dias?", a: "Você retoma no dia seguinte. O protocolo do recomeço existe porque falhar faz parte. O que encerra o caminho é abandonar, não falhar um dia." },
               { q: "Preciso de quanto tempo por dia?", a: "O exercício do dia foi feito para caber num dia comum, inclusive no dia em que a vontade não aparece. Se coubesse só no dia perfeito, não serviria para quem trava." },
-              { q: "Como recebo?", a: "Pagamento na Kiwify e acesso imediato ao ebook e ao Planner em PDF." },
+              { q: "Como recebo?", a: "Depois do pagamento na Kiwify, você recebe acesso imediato ao ebook e ao Planner em PDF, direto no seu e-mail e na área de membros da Kiwify." },
+              { q: "Como pago? Tem Pix?", a: "Tem. O pagamento é feito na Kiwify, por Pix ou cartão, no valor único de R$ 19,97." },
+              { q: "Quantas páginas são?", a: "O Manual tem 105 páginas, com um exercício por dia durante 30 dias. O Planner de 30 Dias vai junto, em PDF." },
+              { q: "Preciso imprimir o Planner?", a: "Não precisa. Você recebe o Planner em PDF e pode usar no celular ou no computador. Se preferir papel, pode imprimir." },
               { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia. Abre, faz o Dia 1 e decide com o material na mão." },
-              { q: "Preciso virar outra pessoa em 30 dias?", a: "Não. Precisa de 30 dias em que a negociação perdeu. Um exercício por dia, pequeno o bastante para fazer hoje." },
               { q: "E se eu já desisti de mim muitas vezes?", a: "Se você já desistiu de si mesmo mais vezes do que consegue contar, o problema nunca foi falta de vontade. Foi falta de um dia pequeno o bastante para cumprir." },
-              { q: "Isso serve para o dia sem vontade?", a: "O exercício do dia foi feito para caber num dia comum, inclusive no dia em que a vontade não aparece." },
             ].map(({ q, a }, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="bg-card border border-border rounded-xl px-6 shadow-soft">
                 <AccordionTrigger className="font-serif text-lg md:text-xl text-foreground hover:no-underline text-left py-5">
